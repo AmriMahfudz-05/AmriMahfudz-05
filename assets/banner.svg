@@ -1,135 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Amri Mahfudz — cyberpunk banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="236" viewBox="0 0 900 236" role="img" aria-label="Amri Mahfudz — Rust TUIs, Numerical Simulation &amp; Web Tools">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#05010d"/>
-      <stop offset="0.55" stop-color="#0a0f24"/>
-      <stop offset="1" stop-color="#12001f"/>
-    </linearGradient>
-    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00f0ff"/>
-      <stop offset="0.55" stop-color="#ff2a6d"/>
-      <stop offset="1" stop-color="#05ffa1"/>
-    </linearGradient>
-    <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00f0ff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M30 0H0V30" fill="none" stroke="#12305a" stroke-width="0.6" opacity="0.55"/>
+    <!-- Subtle technical grid -->
+    <pattern id="minor-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#151b26" stroke-width="0.75"/>
     </pattern>
-    <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
-      <feGaussianBlur stdDeviation="5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="chroma" x="-10%" y="-20%" width="120%" height="140%">
-      <feOffset in="SourceGraphic" dx="-3" dy="0" result="r"/>
-      <feColorMatrix in="r" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0" result="red"/>
-      <feOffset in="SourceGraphic" dx="3" dy="0" result="c"/>
-      <feColorMatrix in="c" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.55 0" result="cyan"/>
-      <feMerge><feMergeNode in="red"/><feMergeNode in="cyan"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+
+    <!-- Diagonal industrial hazard trim -->
+    <pattern id="hazard" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="10" fill="#fcee0a"/>
+    </pattern>
+
+    <!-- Very faint CRT scanline texture -->
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.022"/>
+    </pattern>
+
+    <!-- Outer chamfered frame clip -->
+    <clipPath id="chassis-clip">
+      <polygon points="0,18 18,0 882,0 900,18 900,218 882,236 18,236 0,218"/>
+    </clipPath>
+
+    <!-- Oscilloscope trace gradient -->
+    <linearGradient id="trace-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d9ff" stop-opacity="0.22"/>
+      <stop offset="0.78" stop-color="#00d9ff" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#fcee0a" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcee0a"/>
+      <stop offset="0.58" stop-color="#fcee0a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fcee0a" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <rect width="900" height="300" fill="url(#bg)"/>
-  <rect width="900" height="300" fill="url(#grid)"/>
-  <rect x="0" y="0" width="900" height="3" fill="url(#neon)" opacity="0.95"/>
+  <g clip-path="url(#chassis-clip)">
+    <!-- Base matte carbon surface -->
+    <rect width="900" height="236" fill="#0a0d12"/>
+    <rect width="900" height="236" fill="url(#minor-grid)"/>
+    <rect width="900" height="236" fill="url(#scan)"/>
 
-  <!-- name -->
-  <g filter="url(#chroma)">
-    <text x="450" y="96" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="62" font-weight="700" letter-spacing="4" fill="#f4fdff">AMRI MAHFUDZ</text>
-  </g>
-  <rect x="330" y="114" width="240" height="2" fill="url(#neon)" opacity="0.9"/>
+    <!-- Top industrial bar -->
+    <rect x="0" y="0" width="900" height="28" fill="#0f131b"/>
+    <line x1="0" y1="28" x2="900" y2="28" stroke="#1f2735" stroke-width="1"/>
 
-  <!-- horizon glow -->
-  <line x1="0" y1="214" x2="900" y2="214" stroke="#00f0ff" stroke-width="1.2" opacity="0.55"/>
+    <!-- Top-left cyber yellow trim + ID -->
+    <rect x="24" y="9" width="28" height="10" fill="url(#hazard)"/>
+    <text x="62" y="18" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#9aa7b8">SPEC // AMRI-05</text>
 
-  <!-- scrolling ground dashes -->
-  <g opacity="0.8">
-    <animateTransform attributeName="transform" type="translate" from="0 0" to="-120 0" dur="0.35s" repeatCount="indefinite"/>
-    <g fill="#ff2a6d">
-      <rect x="20" y="222" width="22" height="2"/><rect x="70" y="222" width="8" height="2"/>
-      <rect x="110" y="222" width="30" height="2"/><rect x="170" y="222" width="12" height="2"/>
-      <rect x="215" y="222" width="26" height="2"/><rect x="270" y="222" width="8" height="2"/>
-      <rect x="300" y="222" width="18" height="2"/><rect x="345" y="222" width="30" height="2"/>
-      <rect x="400" y="222" width="10" height="2"/><rect x="435" y="222" width="22" height="2"/>
-      <rect x="485" y="222" width="14" height="2"/><rect x="520" y="222" width="28" height="2"/>
-      <rect x="575" y="222" width="8" height="2"/><rect x="605" y="222" width="24" height="2"/>
-      <rect x="655" y="222" width="12" height="2"/><rect x="690" y="222" width="28" height="2"/>
-      <rect x="745" y="222" width="10" height="2"/><rect x="780" y="222" width="22" height="2"/>
-      <rect x="830" y="222" width="14" height="2"/><rect x="865" y="222" width="26" height="2"/>
-      <rect x="910" y="222" width="20" height="2"/>
+    <!-- Top-right telemetry metadata -->
+    <text x="536" y="18" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10" letter-spacing="1.3" fill="#5d6a7e">CH // 01–02</text>
+    <circle cx="860" cy="14" r="2.8" fill="#fcee0a">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="849" y="18" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2" fill="#7d8a9e">UTC+07</text>
+
+    <!-- Vertical divider between identity block and schematics -->
+    <line x1="518" y1="28" x2="518" y2="206" stroke="#1f2735" stroke-width="1"/>
+
+    <!-- Registration crosshair ticks -->
+    <g stroke="#2c374b" stroke-width="1">
+      <path d="M513 28h10 M518 23v10"/>
+      <path d="M513 206h10 M518 201v10"/>
+      <path d="M36 52h8 M40 48v8"/>
     </g>
-  </g>
 
-  <!-- cactus scrolling left -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" from="0 0" to="-980 0" dur="2.6s" repeatCount="indefinite"/>
-    <g transform="translate(900 181)" filter="url(#glow)">
-      <rect x="6" y="0" width="3" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="3" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="6" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="6" y="9" width="3" height="3" fill="#ff2a6d"/>
-      <rect x="0" y="12" width="15" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="15" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="18" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="21" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="24" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="27" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="0" y="30" width="15" height="3" fill="#ff2a6d"/>
-      <rect x="6" y="0" width="3" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="3" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="6" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="6" y="9" width="3" height="3" fill="#ff2a6d"/>
-      <rect x="0" y="12" width="15" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="15" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="18" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="21" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="24" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="3" y="27" width="9" height="3" fill="#ff2a6d"/>
-      <rect x="0" y="30" width="15" height="3" fill="#ff2a6d"/>
+    <!-- LEFT COLUMN: Identity -->
+    <rect x="36" y="68" width="4" height="54" fill="#fcee0a"/>
+
+    <text x="54" y="80" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="2.2" fill="#fcee0a">AMRIMAHFUDZ-05</text>
+
+    <text x="52" y="120" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="38" font-weight="700" letter-spacing="2.5" fill="#edf2f7">AMRI MAHFUDZ</text>
+
+    <!-- Rule -->
+    <rect x="36" y="136" width="430" height="1.5" fill="url(#accent-bar)"/>
+
+    <!-- Grounded technical descriptors -->
+    <text x="36" y="160" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="12.5" letter-spacing="0.7" fill="#a8b5c7">Rust TUIs · Numerical Simulation · Web Tools</text>
+
+    <!-- Compact key-value micro strip -->
+    <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1">
+      <text x="36" y="186" fill="#5d6a7e">CORE</text>
+      <text x="80" y="186" fill="#00d9ff">RUST / PYTHON / TYPESCRIPT</text>
+      <text x="308" y="186" fill="#5d6a7e">LOC</text>
+      <text x="340" y="186" fill="#cbd5e1">INDONESIA</text>
     </g>
-  </g>
 
-  <!-- dino jumping -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -36;0 -82;0 -36;0 0;0 0" keyTimes="0;0.35;0.38;0.44;0.50;0.53;1" dur="2.6s" repeatCount="indefinite"/> 
-    <g transform="translate(470 126)" filter="url(#glow)">
-      <rect x="48" y="4" width="24" height="4" fill="#00f0ff"/>
-    <rect x="44" y="8" width="32" height="4" fill="#00f0ff"/>
-    <rect x="44" y="12" width="12" height="4" fill="#00f0ff"/>
-    <rect x="60" y="12" width="16" height="4" fill="#00f0ff"/>
-    <rect x="44" y="16" width="32" height="4" fill="#00f0ff"/>
-    <rect x="44" y="20" width="28" height="4" fill="#00f0ff"/>
-    <rect x="44" y="24" width="16" height="4" fill="#00f0ff"/>
-    <rect x="20" y="28" width="12" height="4" fill="#00f0ff"/>
-    <rect x="44" y="28" width="20" height="4" fill="#00f0ff"/>
-    <rect x="16" y="32" width="16" height="4" fill="#00f0ff"/>
-    <rect x="44" y="32" width="20" height="4" fill="#00f0ff"/>
-    <rect x="12" y="36" width="20" height="4" fill="#00f0ff"/>
-    <rect x="44" y="36" width="24" height="4" fill="#00f0ff"/>
-    <rect x="8" y="40" width="44" height="4" fill="#00f0ff"/>
-    <rect x="56" y="40" width="12" height="4" fill="#00f0ff"/>
-    <rect x="4" y="44" width="60" height="4" fill="#00f0ff"/>
-    <rect x="4" y="48" width="56" height="4" fill="#00f0ff"/>
-    <rect x="8" y="52" width="52" height="4" fill="#00f0ff"/>
-    <rect x="12" y="56" width="44" height="4" fill="#00f0ff"/>
-    <rect x="16" y="60" width="36" height="4" fill="#00f0ff"/>
-    <rect x="16" y="64" width="12" height="4" fill="#00f0ff"/>
-    <rect x="36" y="64" width="12" height="4" fill="#00f0ff"/>
-    <rect x="16" y="68" width="8" height="4" fill="#00f0ff"/>
-    <rect x="40" y="68" width="8" height="4" fill="#00f0ff"/>
-    <rect x="16" y="72" width="8" height="4" fill="#00f0ff"/>
-    <rect x="40" y="72" width="8" height="4" fill="#00f0ff"/>
-    <rect x="16" y="76" width="8" height="4" fill="#00f0ff"/>
-    <rect x="40" y="76" width="8" height="4" fill="#00f0ff"/>
-    <rect x="16" y="80" width="12" height="4" fill="#00f0ff"/>
-    <rect x="40" y="80" width="12" height="4" fill="#00f0ff"/>
+    <!-- RIGHT COLUMN: Domain-grounded schematics -->
+    <!-- Panel 1: LIF Neural Spike Trace (flypoke / flyview) -->
+    <g transform="translate(536, 44)">
+      <polygon points="0,0 330,0 340,10 340,70 0,70" fill="#0e131c" stroke="#1e2736" stroke-width="1"/>
+      <text x="10" y="15" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6b7a90">CH01 // LIF_SPIKE</text>
+      <text x="326" y="15" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#00d9ff">FLYWIRE · 139K</text>
+
+      <!-- Baseline & threshold dashed line -->
+      <line x1="10" y1="54" x2="328" y2="54" stroke="#1b2434" stroke-width="1"/>
+      <line x1="10" y1="36" x2="328" y2="36" stroke="#28354a" stroke-width="0.8" stroke-dasharray="3 4"/>
+
+      <!-- Crisp action-potential spike train -->
+      <polyline
+        fill="none"
+        stroke="url(#trace-fade)"
+        stroke-width="1.5"
+        stroke-linejoin="miter"
+        points="10,54 34,54 44,50 52,46 56,22 60,59 68,54 96,54 108,49 116,44 120,20 124,59 132,54 148,54 156,48 160,24 164,59 172,54 206,54 218,50 228,45 232,21 236,59 244,54 268,54 276,47 280,22 284,59 292,54 316,54 326,48"/>
+
+      <!-- Trace head marker -->
+      <circle cx="326" cy="48" r="2.5" fill="#fcee0a">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
     </g>
+
+    <!-- Panel 2: Nelder-Mead Simplex Contour (nelder-mead-tui) -->
+    <g transform="translate(536, 124)">
+      <polygon points="0,0 340,0 340,62 330,72 0,72" fill="#0e131c" stroke="#1e2736" stroke-width="1"/>
+      <text x="10" y="15" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6b7a90">CH02 // SIMPLEX_OPT</text>
+      <text x="328" y="15" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#fcee0a">D≤100 · RAYON</text>
+
+      <!-- Concentric objective contours -->
+      <g fill="none" stroke="#1e2c40" stroke-width="1">
+        <ellipse cx="96" cy="45" rx="70" ry="19" transform="rotate(-6 96 45)"/>
+        <ellipse cx="96" cy="45" rx="48" ry="13" transform="rotate(-6 96 45)"/>
+        <ellipse cx="96" cy="45" rx="25" ry="7" transform="rotate(-6 96 45)"/>
+      </g>
+
+      <!-- Converging Nelder-Mead triangles -->
+      <polygon points="30,34 72,28 54,57" fill="none" stroke="#3a5273" stroke-width="1"/>
+      <polygon points="72,28 103,34 80,53" fill="none" stroke="#00d9ff" stroke-opacity="0.7" stroke-width="1.1"/>
+      <polygon points="89,40 104,42 95,50" fill="#fcee0a" fill-opacity="0.18" stroke="#fcee0a" stroke-width="1.2"/>
+      <circle cx="96" cy="45" r="2" fill="#ff2a55"/>
+
+      <!-- Hairline divider inside panel -->
+      <line x1="186" y1="24" x2="186" y2="64" stroke="#1b2434" stroke-width="1"/>
+
+      <!-- Timeless domain metadata -->
+      <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" letter-spacing="0.8">
+        <text x="198" y="34" fill="#5d6a7e">VIEW</text>
+        <text x="246" y="34" fill="#00d9ff">TUI · 3D</text>
+        <text x="198" y="48" fill="#5d6a7e">SOLAR</text>
+        <text x="246" y="48" fill="#cbd5e1">ESDM 2/24</text>
+        <text x="198" y="62" fill="#5d6a7e">OCR</text>
+        <text x="246" y="62" fill="#cbd5e1">MD · LATEX</text>
+      </g>
+    </g>
+
+    <!-- Bottom status strip -->
+    <rect x="0" y="206" width="900" height="30" fill="#0f131b"/>
+    <line x1="0" y1="206" x2="900" y2="206" stroke="#1f2735" stroke-width="1"/>
+    <text x="24" y="225" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10" letter-spacing="1.4" fill="#5d6a7e">GITHUB.COM/AMRIMAHFUDZ-05</text>
+
+    <!-- Subtle segmented calibration scale -->
+    <g transform="translate(396, 219)">
+      <rect x="0" y="0" width="32" height="3" fill="#fcee0a"/>
+      <rect x="38" y="0" width="20" height="3" fill="#00d9ff" fill-opacity="0.65"/>
+      <rect x="64" y="0" width="14" height="3" fill="#253042"/>
+      <rect x="84" y="0" width="24" height="3" fill="#253042"/>
+    </g>
+
+    <text x="876" y="225" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10" letter-spacing="1.4" fill="#5d6a7e">REV // 2026</text>
   </g>
 
-  <!-- scanlines -->
-  <g opacity="0.10">
-    <rect y="6" width="900" height="1" fill="#fff"/><rect y="12" width="900" height="1" fill="#fff"/>
-    <rect y="18" width="900" height="1" fill="#fff"/><rect y="24" width="900" height="1" fill="#fff"/>
-  </g>
+  <!-- Crisp outer chamfered border -->
+  <polygon points="0.75,18.25 18.25,0.75 881.75,0.75 899.25,18.25 899.25,217.75 881.75,235.25 18.25,235.25 0.75,217.75"
+           fill="none" stroke="#253042" stroke-width="1.5"/>
+
+  <!-- Continuous chamfered corner accents -->
+  <path d="M0.75,44 L0.75,18.25 L18.25,0.75 L54,0.75" fill="none" stroke="#fcee0a" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M899.25,192 L899.25,217.75 L881.75,235.25 L846,235.25" fill="none" stroke="#00d9ff" stroke-width="2" stroke-linejoin="miter"/>
 </svg>
