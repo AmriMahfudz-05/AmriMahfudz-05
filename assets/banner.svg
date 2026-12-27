@@ -1,122 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Amri Mahfudz: Rust terminal tools, numerical simulations, and an animated cyberpunk T-Rex runner">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Amri Mahfudz: Nixie-tube blackened steel banner with Rust terminal tools, numerical simulations, and an animated plasma-orange cyberpunk T-Rex runner">
   <defs>
-    <!-- Outer stepped cyberdeck chassis clip (45-deg industrial chamfers) -->
-    <clipPath id="chassis-clip">
-      <polygon points="0,18 18,0 882,0 900,18 900,222 882,240 18,240 0,222"/>
-    </clipPath>
+    <!-- Blackened machined-steel chassis gradients -->
+    <linearGradient id="chassis-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2026"/>
+      <stop offset="0.06" stop-color="#15171c"/>
+      <stop offset="0.94" stop-color="#101216"/>
+      <stop offset="1" stop-color="#0b0c0f"/>
+    </linearGradient>
 
-    <!-- Recessed arcade CRT viewport clip (356 x 176) -->
-    <clipPath id="dino-clip">
-      <polygon points="1,1 341.5,1 355,14.5 355,161.5 341.5,175 1,175"/>
-    </clipPath>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1e24"/>
+      <stop offset="1" stop-color="#121419"/>
+    </linearGradient>
 
-    <!-- Industrial diagonal hazard trim (used only on left hardware bevel) -->
-    <pattern id="hazard" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-      <rect width="5" height="10" fill="#fcee0a"/>
+    <linearGradient id="bezel-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3038"/>
+      <stop offset="0.12" stop-color="#1c1f25"/>
+      <stop offset="0.88" stop-color="#13151a"/>
+      <stop offset="1" stop-color="#0c0e11"/>
+    </linearGradient>
+
+    <!-- Subtle horizontal brushed-steel grain -->
+    <pattern id="brushed" width="8" height="4" patternUnits="userSpaceOnUse">
+      <rect width="8" height="1" y="0" fill="#ffffff" fill-opacity="0.018"/>
+      <rect width="8" height="1" y="2" fill="#000000" fill-opacity="0.06"/>
     </pattern>
 
-    <!-- Subtle CRT scanlines (scoped strictly inside arcade monitor glass) -->
-    <pattern id="crt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.032"/>
+    <!-- Authentic hexagonal anode mesh inside Nixie glass tube -->
+    <pattern id="anode-mesh" width="16" height="27.71" patternUnits="userSpaceOnUse">
+      <path d="M8,0 L16,4.62 L16,13.86 L8,18.48 L0,13.86 L0,4.62 Z M8,18.48 L8,27.71 M0,13.86 L0,23.09 L8,27.71 L16,23.09 L16,13.86"
+            fill="none" stroke="#3a3d42" stroke-width="0.85" stroke-opacity="0.46"/>
     </pattern>
 
-    <!-- Smooth surface gradient separating left identity zone from right arcade zone (R-01: hierarchy transition) -->
-    <linearGradient id="surface-fade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#111722"/>
-      <stop offset="0.44" stop-color="#101520"/>
-      <stop offset="0.62" stop-color="#0b0e14"/>
-      <stop offset="1" stop-color="#0b0e14"/>
+    <!-- Warm Nixie plasma ambient bloom behind T-Rex & horizon -->
+    <radialGradient id="plasma-ambient" cx="0.28" cy="0.72" r="0.62">
+      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.22"/>
+      <stop offset="0.48" stop-color="#ff5a00" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#08090b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Curved glass envelope specular highlight -->
+    <linearGradient id="glass-glint" x1="0.08" y1="0" x2="0.38" y2="0.72">
+      <stop offset="0" stop-color="#ced6e0" stop-opacity="0.21"/>
+      <stop offset="0.36" stop-color="#a6acb4" stop-opacity="0.055"/>
+      <stop offset="1" stop-color="#a6acb4" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Ground horizon fade inside arcade viewport -->
-    <linearGradient id="ground-glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00d9ff" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#00d9ff" stop-opacity="0.02"/>
+    <!-- Inner glass cavity edge vignette -->
+    <linearGradient id="tube-top-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.68"/>
+      <stop offset="0.18" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.84" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.58"/>
     </linearGradient>
 
-    <!-- Stepped underline gradient under display name -->
-    <linearGradient id="name-rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fcee0a"/>
-      <stop offset="0.34" stop-color="#fcee0a"/>
-      <stop offset="0.35" stop-color="#00d9ff" stop-opacity="0.75"/>
-      <stop offset="1" stop-color="#00d9ff" stop-opacity="0"/>
-    </linearGradient>
+    <!-- Controlled plasma filament glow (used strictly on T-Rex & horizon inside glass tube) -->
+    <filter id="nixie-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
 
-    <!-- Cyberpunk obstacles aligned to ground y=144 inside 356x176 viewport -->
-    <!-- Obstacle 1: Tall cyber-cactus (16x28, y=116..144) -->
-    <g id="obs-tall">
-      <rect x="6" y="116" width="4" height="28" fill="#ff335c"/>
-      <rect x="0" y="124" width="4" height="10" fill="#ff335c"/>
-      <rect x="2" y="132" width="4" height="4" fill="#ff335c"/>
-      <rect x="12" y="120" width="4" height="12" fill="#ff335c"/>
-      <rect x="10" y="130" width="4" height="4" fill="#ff335c"/>
-      <rect x="6" y="116" width="4" height="2" fill="#fcee0a"/>
-      <rect x="0" y="124" width="4" height="2" fill="#fcee0a"/>
-      <rect x="12" y="120" width="4" height="2" fill="#fcee0a"/>
+    <clipPath id="tube-clip">
+      <rect x="0" y="0" width="396" height="200" rx="11"/>
+    </clipPath>
+
+    <!-- Reusable machined slotted hex-bolt screw -->
+    <g id="screw">
+      <circle cx="0" cy="0" r="4.2" fill="#0b0c0f" stroke="#2d3139" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="2.7" fill="#252930" stroke="#474d56" stroke-width="0.6"/>
+      <line x1="-1.8" y1="-1.2" x2="1.8" y2="1.2" stroke="#0d0e11" stroke-width="0.9"/>
     </g>
 
-    <!-- Obstacle 2: Twin cyber-cacti cluster (26x22, y=122..144) -->
-    <g id="obs-twin">
-      <rect x="4" y="122" width="4" height="22" fill="#ff335c"/>
-      <rect x="0" y="128" width="2" height="8" fill="#ff335c"/>
-      <rect x="0" y="134" width="4" height="2" fill="#ff335c"/>
-      <rect x="10" y="126" width="2" height="8" fill="#ff335c"/>
-      <rect x="8" y="132" width="4" height="2" fill="#ff335c"/>
-      <rect x="18" y="126" width="4" height="18" fill="#ff335c"/>
-      <rect x="14" y="132" width="2" height="6" fill="#ff335c"/>
-      <rect x="14" y="136" width="4" height="2" fill="#ff335c"/>
-      <rect x="24" y="130" width="2" height="6" fill="#ff335c"/>
-      <rect x="22" y="134" width="4" height="2" fill="#ff335c"/>
-      <rect x="4" y="122" width="4" height="2" fill="#fcee0a"/>
-      <rect x="18" y="126" width="4" height="2" fill="#fcee0a"/>
+    <!-- Reusable Nixie filament hazard obstacles aligned to ground y=162 inside 396x200 tube -->
+    <!-- Obstacle 1: Striped plasma hazard cone (24x34, y=128..162) -->
+    <g id="obs-cone">
+      <polygon points="12,128 21,158 3,158" fill="#2b0f08" fill-opacity="0.72" stroke="#ff5e2b" stroke-width="1.6" stroke-linejoin="miter"/>
+      <rect x="0" y="158" width="24" height="4" fill="#ff5e2b"/>
+      <line x1="8.5" y1="138" x2="15.5" y2="138" stroke="#ff9a2e" stroke-width="2"/>
+      <line x1="6" y1="146" x2="18" y2="146" stroke="#ff9a2e" stroke-width="2"/>
+      <line x1="4" y1="153.5" x2="20" y2="153.5" stroke="#ff7a24" stroke-width="1.5"/>
+      <rect x="10.5" y="128" width="3" height="3" fill="#ffd27d"/>
     </g>
 
-    <!-- Obstacle 3: Cyber laser pylon (18x26, y=118..144) -->
-    <g id="obs-pylon">
-      <rect x="2" y="140" width="14" height="4" fill="#ff335c"/>
-      <rect x="6" y="118" width="6" height="22" fill="#ff335c"/>
-      <rect x="0" y="126" width="4" height="8" fill="#ff335c"/>
-      <rect x="2" y="132" width="4" height="4" fill="#ff335c"/>
-      <rect x="14" y="124" width="4" height="10" fill="#ff335c"/>
-      <rect x="12" y="132" width="4" height="4" fill="#ff335c"/>
-      <rect x="6" y="118" width="6" height="2" fill="#fcee0a"/>
-      <rect x="8" y="126" width="2" height="10" fill="#07090e"/>
+    <!-- Obstacle 2: Twin striped hazard cones (42x28, y=134..162) -->
+    <g id="obs-twin-cone">
+      <polygon points="10,134 18,158 2,158" fill="#2b0f08" fill-opacity="0.72" stroke="#ff5e2b" stroke-width="1.5" stroke-linejoin="miter"/>
+      <rect x="0" y="158" width="20" height="4" fill="#ff5e2b"/>
+      <line x1="6.5" y1="143" x2="13.5" y2="143" stroke="#ff9a2e" stroke-width="1.8"/>
+      <line x1="4.5" y1="151" x2="15.5" y2="151" stroke="#ff9a2e" stroke-width="1.8"/>
+      <rect x="9" y="134" width="2" height="2" fill="#ffd27d"/>
+
+      <polygon points="32,138 39,158 25,158" fill="#2b0f08" fill-opacity="0.72" stroke="#ff5e2b" stroke-width="1.5" stroke-linejoin="miter"/>
+      <rect x="22" y="158" width="20" height="4" fill="#ff5e2b"/>
+      <line x1="28.5" y1="146" x2="35.5" y2="146" stroke="#ff9a2e" stroke-width="1.8"/>
+      <line x1="26.5" y1="152.5" x2="37.5" y2="152.5" stroke="#ff9a2e" stroke-width="1.6"/>
+      <rect x="31" y="138" width="2" height="2" fill="#ffd27d"/>
+    </g>
+
+    <!-- Obstacle 3: Nixie wire-filament cyber-cactus (22x34, y=128..162) -->
+    <g id="obs-cactus">
+      <rect x="8.5" y="128" width="5" height="34" fill="#e84a27"/>
+      <rect x="0.5" y="138" width="5" height="12" fill="#e84a27"/>
+      <rect x="3.5" y="147" width="6" height="5" fill="#e84a27"/>
+      <rect x="16.5" y="134" width="5" height="14" fill="#e84a27"/>
+      <rect x="12.5" y="145" width="6" height="5" fill="#e84a27"/>
+      <rect x="10" y="129" width="2" height="30" fill="#ff9c2a"/>
+      <rect x="9" y="128" width="4" height="2.5" fill="#ffd27d"/>
     </g>
   </defs>
 
   <style>
-    .skyline   { animation: scroll-sky 15s linear infinite; }
-    .drone     { animation: fly-drone 7.2s linear infinite; }
     .ground    { animation: scroll-ground 1.2s linear infinite; }
     .obstacles { animation: scroll-obs 3.6s linear infinite; }
     .dino-jump { animation: dino-jump 3.6s infinite; }
     .leg-a     { animation: stride-a 0.22s steps(1, end) infinite; }
     .leg-b     { animation: stride-b 0.22s steps(1, end) infinite; }
 
-    @keyframes scroll-sky {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-356px); }
-    }
-    @keyframes fly-drone {
-      from { transform: translateX(160px); }
-      to   { transform: translateX(-280px); }
-    }
     @keyframes scroll-ground {
       from { transform: translateX(0); }
-      to   { transform: translateX(-180px); }
+      to   { transform: translateX(-200px); }
     }
     @keyframes scroll-obs {
       from { transform: translateX(0); }
-      to   { transform: translateX(-540px); }
+      to   { transform: translateX(-600px); }
     }
     @keyframes dino-jump {
-      0%, 8.5%     { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      16.7%        { transform: translateY(-50px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
-      24.9%, 38.6% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      47.2%        { transform: translateY(-46px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
-      55.8%, 71.4% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      79.8%        { transform: translateY(-48px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
-      88.2%, 100%  { transform: translateY(0); }
+      0%, 9.0%     { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      18.0%        { transform: translateY(-62px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      27.0%, 39.5% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      49.0%        { transform: translateY(-58px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      58.5%, 71.0% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      80.0%        { transform: translateY(-62px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      89.0%, 100%  { transform: translateY(0); }
     }
     @keyframes stride-a {
       0%, 49.9% { opacity: 1; }
@@ -128,7 +146,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .skyline, .drone, .ground, .obstacles, .dino-jump, .leg-a, .leg-b {
+      .ground, .obstacles, .dino-jump, .leg-a, .leg-b {
         animation: none !important;
       }
       .leg-a { opacity: 1; }
@@ -136,220 +154,172 @@
     }
   </style>
 
-  <g clip-path="url(#chassis-clip)">
-    <!-- Primary matte carbon chassis with smooth left-to-right surface gradient -->
-    <rect width="900" height="240" fill="url(#surface-fade)"/>
+  <!-- Outer machined-steel instrument chassis -->
+  <rect x="0.75" y="0.75" width="898.5" height="266.5" rx="6" fill="url(#chassis-bg)" stroke="#333840" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="897" height="265" rx="5.5" fill="url(#brushed)"/>
 
-    <!-- Subtle hardware PCB trace lines framing left chassis corners -->
-    <g fill="none" stroke="#1e2a3d" stroke-width="1.2">
-      <polyline points="268,26 416,26 432,42 468,42"/>
-      <circle cx="468" cy="42" r="2.5" fill="#101520" stroke="#2d405c"/>
-      <polyline points="310,214 432,214 448,198 468,198"/>
-      <circle cx="310" cy="214" r="2.5" fill="#101520" stroke="#2d405c"/>
-      <circle cx="468" cy="198" r="2.5" fill="#0f141e" stroke="#2d405c"/>
-    </g>
+  <!-- Subtle top inner machined groove -->
+  <line x1="12" y1="8" x2="888" y2="8" stroke="#262a31" stroke-width="1"/>
+  <line x1="12" y1="260" x2="888" y2="260" stroke="#08090b" stroke-width="1"/>
 
-    <!-- Left-edge industrial hazard strip inside recessed rail -->
-    <rect x="0" y="54" width="8" height="132" fill="#0b0e14"/>
-    <rect x="0" y="64" width="6" height="44" fill="url(#hazard)"/>
-    <rect x="0" y="114" width="6" height="10" fill="#00d9ff" opacity="0.7"/>
+  <!-- LEFT FACEPLATE: Recessed machined steel identity plate (420 x 232 at x=18, y=18) -->
+  <g transform="translate(18, 18)">
+    <!-- Notched steel plate outline -->
+    <polygon points="8,0 412,0 420,8 420,224 412,232 8,232 0,224 0,8"
+             fill="url(#plate-bg)" stroke="#2e333b" stroke-width="1.2"/>
+    <polygon points="8,1 412,1 419,8 419,224 412,231 8,231 1,224 1,8"
+             fill="url(#brushed)"/>
+    <!-- Engraved inner double-line frame with corner indents -->
+    <path d="M16,6 L404,6 L404,14 L414,14 L414,218 L404,218 L404,226 L16,226 L16,218 L6,218 L6,14 L16,14 Z"
+          fill="none" stroke="#252930" stroke-width="1"/>
 
-    <!-- Top-left black-on-yellow cyberdeck nameplate tab (Cyberpunk 2077 / Akira street-hardware motif) -->
-    <polygon points="36,24 188,24 198,34 198,46 36,46" fill="#fcee0a"/>
-    <text x="48" y="39"
+    <!-- 4 corner machined bolts -->
+    <use href="#screw" x="12" y="12"/>
+    <use href="#screw" x="408" y="12"/>
+    <use href="#screw" x="12" y="220"/>
+    <use href="#screw" x="408" y="220"/>
+
+    <!-- Engraved display typography (balanced spacing away from bottom corner bolts) -->
+    <text x="28" y="72"
+          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+          font-size="40" font-weight="800" letter-spacing="1.4" fill="#08090b" opacity="0.8">AMRI MAHFUDZ</text>
+    <text x="28" y="70"
+          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+          font-size="40" font-weight="800" letter-spacing="1.4" fill="#e2e6ec">AMRI MAHFUDZ</text>
+
+    <!-- Warm Nixie plasma-orange handle -->
+    <text x="28" y="104"
           font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-          font-size="11" font-weight="700" letter-spacing="1.4" fill="#0b0e14">AMRIMAHFUDZ-05</text>
+          font-size="18.5" font-weight="600" letter-spacing="0.4" fill="#ff981a">@AmriMahfudz-05</text>
 
-    <!-- Subtle cyber-cyan chassis rail notch next to nameplate -->
-    <rect x="206" y="34" width="44" height="3" fill="#00d9ff" opacity="0.75"/>
-    <rect x="254" y="34" width="8" height="3" fill="#2c3b52"/>
-
-    <!-- Main display wordmark with crisp 2px hard offset shadow (retro cyberdeck print, zero blur) -->
-    <text x="38" y="104"
+    <!-- Crisp technical descriptor -->
+    <text x="28" y="140"
           font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="40" font-weight="800" letter-spacing="1.8" fill="#00d9ff" opacity="0.28">AMRI MAHFUDZ</text>
-    <text x="36" y="102"
-          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="40" font-weight="800" letter-spacing="1.8" fill="#f4f7fb">AMRI MAHFUDZ</text>
+          font-size="14.5" font-weight="400" fill="#c7cdd6">Rust terminal tools and numerical simulations</text>
 
-    <!-- Stepped cyber-yellow to cyan technical divider -->
-    <rect x="36" y="114" width="396" height="2.5" fill="url(#name-rule)"/>
-    <polygon points="36,114 92,114 86,120 36,120" fill="#fcee0a"/>
+    <!-- Machined horizontal groove divider -->
+    <line x1="28" y1="162" x2="392" y2="162" stroke="#0c0e11" stroke-width="1.2"/>
+    <line x1="28" y1="163.2" x2="392" y2="163.2" stroke="#2a2e36" stroke-width="0.9"/>
 
-    <!-- Crisp human role line -->
-    <text x="36" y="144"
-          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="14" font-weight="500" fill="#cdd7e5">Rust terminal tools &amp; numerical simulations</text>
-
-    <!-- Beveled chamfered stack modules (angular hardware chips, NOT rounded AI pill badges) -->
-    <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8">
-      <polygon points="36,162 96,162 102,168 102,186 42,186 36,180" fill="#0b0e14" stroke="#00d9ff" stroke-opacity="0.65" stroke-width="1"/>
-      <text x="69" y="178" text-anchor="middle" fill="#00d9ff">RUST</text>
-
-      <polygon points="112,162 186,162 192,168 192,186 118,186 112,180" fill="#0b0e14" stroke="#364761" stroke-width="1"/>
-      <text x="152" y="178" text-anchor="middle" fill="#d3deec">PYTHON</text>
-
-      <polygon points="202,162 304,162 310,168 310,186 208,186 202,180" fill="#0b0e14" stroke="#364761" stroke-width="1"/>
-      <text x="256" y="178" text-anchor="middle" fill="#d3deec">TYPESCRIPT</text>
-    </g>
-
-    <!-- Grounded location metadata -->
-    <text x="36" y="216"
+    <!-- Real language & location metadata -->
+    <text x="28" y="187"
           font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-          font-size="11" letter-spacing="1" fill="#95a5b8">INDONESIA // UTC+07</text>
+          font-size="12" letter-spacing="0.5" fill="#b4bac4">Rust · Python · TypeScript</text>
+    <text x="28" y="207"
+          font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+          font-size="11.5" letter-spacing="0.4" fill="#9ea5b0">Indonesia (UTC+7)</text>
+  </g>
 
-    <!-- RIGHT ZONE: Embedded Cyberpunk CRT Arcade Monitor (356 x 176 at x=512, y=32) -->
-    <g transform="translate(512, 32)">
-      <!-- Outer recessed screen bezel -->
-      <polygon points="0,0 342,0 356,14 356,162 342,176 0,176" fill="#07090e" stroke="#2c3a50" stroke-width="1.2"/>
+  <!-- RIGHT DISPLAY BAY: Nixie Glass Envelope & Animated Plasma T-Rex (428 x 232 at x=454, y=18) -->
+  <g transform="translate(454, 18)">
+    <!-- Thick machined steel bezel -->
+    <rect x="0" y="0" width="428" height="232" rx="10" fill="url(#bezel-bg)" stroke="#444a54" stroke-width="1.3"/>
+    <rect x="4" y="4" width="420" height="224" rx="8" fill="none" stroke="#181b20" stroke-width="1.5"/>
 
-      <g clip-path="url(#dino-clip)">
-        <!-- Distant Night City parallax skyline (356px seamless loop) -->
-        <g class="skyline" opacity="0.62">
-          <g id="skyline-chunk">
-            <rect x="12" y="102" width="22" height="42" fill="#131c2b"/>
-            <rect x="16" y="108" width="3" height="2" fill="#00d9ff" opacity="0.5"/>
-            <rect x="24" y="116" width="3" height="2" fill="#fcee0a" opacity="0.45"/>
-            <rect x="42" y="84" width="20" height="60" fill="#111928"/>
-            <rect x="51" y="74" width="2" height="10" fill="#21304a"/>
-            <rect x="51" y="74" width="2" height="2" fill="#ff335c" opacity="0.8"/>
-            <rect x="47" y="92" width="4" height="2" fill="#00d9ff" opacity="0.45"/>
-            <rect x="47" y="102" width="4" height="2" fill="#00d9ff" opacity="0.35"/>
-            <rect x="68" y="110" width="26" height="34" fill="#151f31"/>
-            <rect x="108" y="78" width="26" height="66" fill="#121a2a"/>
-            <rect x="114" y="86" width="6" height="2" fill="#fcee0a" opacity="0.5"/>
-            <rect x="124" y="98" width="4" height="2" fill="#00d9ff" opacity="0.4"/>
-            <rect x="140" y="98" width="22" height="46" fill="#162134"/>
-            <rect x="178" y="88" width="30" height="56" fill="#111928"/>
-            <rect x="186" y="96" width="6" height="2" fill="#ff335c" opacity="0.55"/>
-            <rect x="196" y="106" width="4" height="2" fill="#00d9ff" opacity="0.4"/>
-            <rect x="218" y="72" width="22" height="72" fill="#131c2b"/>
-            <rect x="228" y="60" width="2" height="12" fill="#21304a"/>
-            <rect x="228" y="60" width="2" height="2" fill="#fcee0a" opacity="0.75"/>
-            <rect x="223" y="82" width="4" height="2" fill="#00d9ff" opacity="0.45"/>
-            <rect x="248" y="106" width="28" height="38" fill="#151f31"/>
-            <rect x="288" y="86" width="26" height="58" fill="#121a2a"/>
-            <rect x="296" y="94" width="5" height="2" fill="#00d9ff" opacity="0.45"/>
-            <rect x="304" y="104" width="4" height="2" fill="#fcee0a" opacity="0.4"/>
-            <rect x="320" y="102" width="22" height="42" fill="#162134"/>
-          </g>
-          <use href="#skyline-chunk" x="356"/>
-        </g>
+    <!-- 4 corner hex bolts on bezel -->
+    <use href="#screw" x="11" y="11"/>
+    <use href="#screw" x="417" y="11"/>
+    <use href="#screw" x="11" y="221"/>
+    <use href="#screw" x="417" y="221"/>
 
-        <!-- High-altitude pixel cyber-drone passing overhead (pure background atmosphere, y=38) -->
-        <g class="drone">
-          <rect x="234" y="38" width="12" height="2" fill="#ff335c" opacity="0.85"/>
-          <rect x="230" y="40" width="20" height="2" fill="#00d9ff" opacity="0.85"/>
-          <rect x="236" y="42" width="8" height="2" fill="#00d9ff" opacity="0.65"/>
-          <rect x="238" y="40" width="4" height="2" fill="#fcee0a"/>
-        </g>
+    <!-- Recessed vacuum-tube glass cavity (396 x 200 at x=16, y=16) -->
+    <g transform="translate(16, 16)">
+      <rect x="0" y="0" width="396" height="200" rx="11" fill="#08090b"/>
 
-        <!-- Cyber-highway horizon & recessed perspective deck under ground y=144 -->
-        <rect x="0" y="144" width="356" height="31" fill="url(#ground-glow)"/>
-        <line x1="0" y1="154" x2="356" y2="154" stroke="#00d9ff" stroke-opacity="0.16" stroke-width="1"/>
-        <line x1="0" y1="166" x2="356" y2="166" stroke="#00d9ff" stroke-opacity="0.10" stroke-width="1"/>
+      <g clip-path="url(#tube-clip)">
+        <!-- Warm plasma ambient light on anode mesh -->
+        <rect width="396" height="200" fill="url(#plasma-ambient)"/>
 
-        <!-- Crisp neon cyan ground line -->
-        <line x1="0" y1="144" x2="356" y2="144" stroke="#00d9ff" stroke-opacity="0.85" stroke-width="1.4"/>
+        <!-- Authentic hexagonal anode mesh -->
+        <rect width="396" height="200" fill="url(#anode-mesh)"/>
 
-        <!-- Scrolling cyber-highway road ticks & pebbles (180px seamless loop) -->
+        <!-- Subtle cathode filament glow along horizon y=162 -->
+        <line x1="0" y1="162" x2="396" y2="162" stroke="#ff7a00" stroke-opacity="0.32" stroke-width="5"/>
+        <line x1="0" y1="162" x2="396" y2="162" stroke="#ff951a" stroke-opacity="0.92" stroke-width="1.6"/>
+        <line x1="0" y1="162" x2="396" y2="162" stroke="#ffe0a3" stroke-opacity="0.7" stroke-width="0.6"/>
+
+        <!-- Scrolling subtle ground ticks below plasma horizon (200px period, 1.2s = 166.7 px/s) -->
         <g class="ground">
           <g id="ground-chunk">
-            <rect x="10" y="150" width="14" height="1.5" fill="#2c4466"/>
-            <rect x="38" y="156" width="8" height="1.5" fill="#00d9ff" opacity="0.45"/>
-            <rect x="58" y="149" width="22" height="1.5" fill="#233754"/>
-            <rect x="94" y="160" width="10" height="1.5" fill="#2c4466"/>
-            <rect x="114" y="152" width="16" height="1.5" fill="#00d9ff" opacity="0.38"/>
-            <rect x="146" y="158" width="12" height="1.5" fill="#233754"/>
-            <rect x="166" y="150" width="6" height="1.5" fill="#fcee0a" opacity="0.4"/>
+            <rect x="12" y="170" width="16" height="1.5" fill="#ff8a00" opacity="0.32"/>
+            <rect x="48" y="175" width="8" height="1.5" fill="#5c6168" opacity="0.5"/>
+            <rect x="76" y="169" width="22" height="1.5" fill="#ff8a00" opacity="0.24"/>
+            <rect x="120" y="177" width="10" height="1.5" fill="#5c6168" opacity="0.45"/>
+            <rect x="148" y="171" width="14" height="1.5" fill="#ff8a00" opacity="0.3"/>
+            <rect x="182" y="174" width="8" height="1.5" fill="#ffd27d" opacity="0.35"/>
           </g>
-          <use href="#ground-chunk" x="180"/>
-          <use href="#ground-chunk" x="360"/>
+          <use href="#ground-chunk" x="200"/>
+          <use href="#ground-chunk" x="400"/>
         </g>
 
-        <!-- Scrolling cyberpunk obstacles (540px period over 3.6s = 150px/s) -->
-        <g class="obstacles">
-          <use href="#obs-tall" x="148"/>
-          <use href="#obs-twin" x="308"/>
-          <use href="#obs-pylon" x="488"/>
-          <use href="#obs-tall" x="688"/>
-          <use href="#obs-twin" x="848"/>
-          <use href="#obs-pylon" x="1028"/>
+        <!-- Scrolling Nixie-filament obstacles (600px period over 3.6s = 166.7 px/s, 2 seamless copies) -->
+        <g class="obstacles" filter="url(#nixie-glow)">
+          <use href="#obs-cone" x="176"/>
+          <use href="#obs-twin-cone" x="354"/>
+          <use href="#obs-cactus" x="550"/>
+          <use href="#obs-cone" x="776"/>
+          <use href="#obs-twin-cone" x="954"/>
+          <use href="#obs-cactus" x="1150"/>
         </g>
 
-        <!-- Cyberpunk T-Rex (standing box: x=46..86, y=100..144) -->
-        <g class="dino-jump">
-          <g transform="translate(46, 100)">
-            <!-- Head -->
-            <rect x="22" y="0" width="16" height="2" fill="#00d9ff"/>
-            <rect x="20" y="2" width="20" height="8" fill="#00d9ff"/>
-            <!-- Cyber-yellow visor across eye -->
-            <rect x="24" y="4" width="16" height="2" fill="#fcee0a"/>
-            <rect x="24" y="4" width="2" height="2" fill="#07090e"/>
-            <!-- Mouth & jaw -->
-            <rect x="20" y="10" width="10" height="2" fill="#00d9ff"/>
-            <rect x="20" y="12" width="16" height="2" fill="#00d9ff"/>
-            <!-- Neck, torso, arm, tail -->
-            <rect x="18" y="14" width="10" height="2" fill="#00d9ff"/>
-            <rect x="14" y="16" width="14" height="2" fill="#00d9ff"/>
-            <rect x="0" y="16" width="2" height="6" fill="#00d9ff"/>
-            <rect x="2" y="18" width="2" height="6" fill="#00d9ff"/>
-            <rect x="4" y="20" width="2" height="6" fill="#00d9ff"/>
-            <rect x="12" y="18" width="16" height="4" fill="#00d9ff"/>
-            <rect x="28" y="18" width="4" height="2" fill="#00d9ff"/>
-            <rect x="30" y="20" width="2" height="2" fill="#00d9ff"/>
-            <rect x="0" y="22" width="28" height="2" fill="#00d9ff"/>
-            <rect x="2" y="24" width="26" height="2" fill="#00d9ff"/>
-            <rect x="4" y="26" width="22" height="2" fill="#00d9ff"/>
-            <rect x="6" y="28" width="18" height="2" fill="#00d9ff"/>
-            <rect x="8" y="30" width="14" height="2" fill="#00d9ff"/>
-            <rect x="10" y="32" width="12" height="2" fill="#00d9ff"/>
-            <rect x="14" y="18" width="2" height="4" fill="#fcee0a"/>
+        <!-- Glowing Plasma-Orange Pixel T-Rex (2.5px pixel grid = 50x55 px, standing x=56..106, y=107..162) -->
+        <g class="dino-jump" filter="url(#nixie-glow)">
+          <g transform="translate(56, 107) scale(1.25)">
+            <!-- Uniform incandescent plasma body (#ff9e1f + subtle hot upper-edge rim #ffd47a) -->
+            <rect x="22" y="0" width="16" height="2" fill="#ffd47a"/>
+            <rect x="20" y="2" width="20" height="8" fill="#ffa324"/>
+            <!-- Crisp dark eye cutout -->
+            <rect x="24" y="4" width="2" height="2" fill="#08090b"/>
+            <!-- Mouth & lower jaw -->
+            <rect x="20" y="10" width="10" height="2" fill="#ff9a1c"/>
+            <rect x="20" y="12" width="16" height="2" fill="#ff9a1c"/>
+            <!-- Neck, torso, tiny T-Rex arm, tail -->
+            <rect x="18" y="14" width="10" height="2" fill="#ffa324"/>
+            <rect x="14" y="16" width="14" height="2" fill="#ffa324"/>
+            <rect x="0" y="16" width="2" height="6" fill="#ff9a1c"/>
+            <rect x="2" y="18" width="2" height="6" fill="#ff9a1c"/>
+            <rect x="4" y="20" width="2" height="6" fill="#ffa324"/>
+            <rect x="12" y="18" width="16" height="4" fill="#ffa324"/>
+            <rect x="28" y="18" width="4" height="2" fill="#ff9a1c"/>
+            <rect x="30" y="20" width="2" height="2" fill="#ff9a1c"/>
+            <rect x="0" y="22" width="28" height="2" fill="#ffa324"/>
+            <rect x="2" y="24" width="26" height="2" fill="#ffa324"/>
+            <rect x="4" y="26" width="22" height="2" fill="#ff9a1c"/>
+            <rect x="6" y="28" width="18" height="2" fill="#ff9a1c"/>
+            <rect x="8" y="30" width="14" height="2" fill="#ff961a"/>
+            <rect x="10" y="32" width="12" height="2" fill="#ff961a"/>
+            <!-- Delicate cathode spine highlight -->
+            <rect x="14" y="16" width="2" height="6" fill="#ffd47a" opacity="0.75"/>
 
             <!-- Alternating 2-frame running legs -->
             <g class="leg-a">
-              <rect x="10" y="34" width="4" height="4" fill="#00d9ff"/>
-              <rect x="10" y="38" width="2" height="4" fill="#00d9ff"/>
-              <rect x="10" y="42" width="4" height="2" fill="#00d9ff"/>
-              <rect x="18" y="34" width="4" height="4" fill="#00d9ff"/>
-              <rect x="18" y="38" width="4" height="2" fill="#00d9ff"/>
+              <rect x="10" y="34" width="4" height="4" fill="#ff961a"/>
+              <rect x="10" y="38" width="2" height="4" fill="#ff961a"/>
+              <rect x="10" y="42" width="4" height="2" fill="#ff961a"/>
+              <rect x="18" y="34" width="4" height="4" fill="#ff961a"/>
+              <rect x="18" y="38" width="4" height="2" fill="#ff961a"/>
             </g>
             <g class="leg-b" opacity="0">
-              <rect x="10" y="34" width="4" height="4" fill="#00d9ff"/>
-              <rect x="10" y="38" width="4" height="2" fill="#00d9ff"/>
-              <rect x="18" y="34" width="4" height="4" fill="#00d9ff"/>
-              <rect x="18" y="38" width="2" height="4" fill="#00d9ff"/>
-              <rect x="18" y="42" width="4" height="2" fill="#00d9ff"/>
+              <rect x="10" y="34" width="4" height="4" fill="#ff961a"/>
+              <rect x="10" y="38" width="4" height="2" fill="#ff961a"/>
+              <rect x="18" y="34" width="4" height="4" fill="#ff961a"/>
+              <rect x="18" y="38" width="2" height="4" fill="#ff961a"/>
+              <rect x="18" y="42" width="4" height="2" fill="#ff961a"/>
             </g>
           </g>
         </g>
 
-        <!-- Scoped CRT scanline glass texture inside arcade monitor only -->
-        <rect width="356" height="176" fill="url(#crt-scan)"/>
+        <!-- Curved Nixie glass envelope specular reflection -->
+        <path d="M0,0 L396,0 L396,52 C280,18 110,40 0,118 Z" fill="url(#glass-glint)"/>
+        <path d="M10,12 C110,5 286,5 386,12" fill="none" stroke="#d0d8e2" stroke-opacity="0.22" stroke-width="1.4"/>
+        <path d="M12,188 C120,196 280,196 384,188" fill="none" stroke="#a6acb4" stroke-opacity="0.16" stroke-width="2"/>
 
-        <!-- Monitor top HUD bar (honest non-numeric label + pixel offline mark) -->
-        <rect x="0" y="0" width="356" height="24" fill="#07090e" fill-opacity="0.78"/>
-        <line x1="0" y1="24" x2="356" y2="24" stroke="#1b2638" stroke-width="1"/>
-        <text x="12" y="15.5"
-              font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-              font-size="10" font-weight="600" letter-spacing="1" fill="#9fb0c4">OFFLINE // T-REX</text>
-        <text x="332" y="15.5" text-anchor="end"
-              font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-              font-size="10" font-weight="600" letter-spacing="0.8" fill="#fcee0a">NO NET</text>
+        <!-- Tube cavity top/bottom inset shadow -->
+        <rect width="396" height="200" fill="url(#tube-top-shadow)"/>
       </g>
 
-      <!-- Crisp inset monitor frame + corner brackets -->
-      <polygon points="0,0 342,0 356,14 356,162 342,176 0,176" fill="none" stroke="#2c3a50" stroke-width="1.2"/>
-      <path d="M0,18 L0,0 L18,0" fill="none" stroke="#00d9ff" stroke-width="1.6"/>
-      <path d="M356,144 L356,162 L342,176 L324,176" fill="none" stroke="#fcee0a" stroke-width="1.6"/>
+      <!-- Glass inner bezel rim -->
+      <rect x="0.75" y="0.75" width="394.5" height="198.5" rx="10.5" fill="none" stroke="#3a3f48" stroke-width="1.3"/>
     </g>
   </g>
-
-  <!-- Outer chamfered border -->
-  <polygon points="0.75,18.25 18.25,0.75 881.75,0.75 899.25,18.25 899.25,221.75 881.75,239.25 18.25,239.25 0.75,221.75"
-           fill="none" stroke="#283549" stroke-width="1.5"/>
-
-  <!-- Deliberate chamfer corner brackets -->
-  <path d="M0.75,46 L0.75,18.25 L18.25,0.75 L56,0.75" fill="none" stroke="#fcee0a" stroke-width="2.2" stroke-linejoin="miter"/>
-  <path d="M899.25,194 L899.25,221.75 L881.75,239.25 L844,239.25" fill="none" stroke="#00d9ff" stroke-width="2" stroke-linejoin="miter"/>
 </svg>
