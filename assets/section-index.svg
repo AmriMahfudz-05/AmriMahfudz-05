@@ -4,7 +4,18 @@
       <stop offset="0" stop-color="#22262d"/>
       <stop offset="1" stop-color="#14161b"/>
     </linearGradient>
+    <radialGradient id="bolt-rust" cx="0.45" cy="0.45" r="0.52">
+      <stop offset="0.2" stop-color="#943912" stop-opacity="0.56"/>
+      <stop offset="0.6" stop-color="#581f09" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="plaque-rust" cx="0.06" cy="0.88" r="0.42">
+      <stop offset="0" stop-color="#873310" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#501d08" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
     <g id="mini-screw">
+      <circle cx="0.5" cy="0.8" r="6.5" fill="url(#bolt-rust)"/>
       <circle cx="0" cy="0" r="3" fill="#0b0c0f" stroke="#323740" stroke-width="0.8"/>
       <circle cx="0" cy="0" r="1.8" fill="#2c313a"/>
       <line x1="-1.2" y1="-0.8" x2="1.2" y2="0.8" stroke="#0c0e11" stroke-width="0.7"/>
@@ -17,6 +28,7 @@
 
   <!-- Machined left nameplate plaque -->
   <rect x="0.75" y="4.75" width="214" height="26.5" rx="4" fill="url(#rail-bg)" stroke="#3e444e" stroke-width="1.2"/>
+  <rect x="1.25" y="5.25" width="213" height="25.5" rx="3.5" fill="url(#plaque-rust)"/>
   <use href="#mini-screw" x="11" y="18"/>
   <use href="#mini-screw" x="203.75" y="18"/>
 

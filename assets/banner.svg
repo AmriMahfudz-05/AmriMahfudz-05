@@ -67,8 +67,54 @@
       <rect x="0" y="0" width="396" height="200" rx="11"/>
     </clipPath>
 
+    <!-- Subtle weathered-lab iron-oxide patina gradients & granular noise filter -->
+    <radialGradient id="rust-tl" cx="0.04" cy="0.06" r="0.26">
+      <stop offset="0" stop-color="#8b3511" stop-opacity="0.52"/>
+      <stop offset="0.45" stop-color="#581f09" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rust-br" cx="0.96" cy="0.95" r="0.24">
+      <stop offset="0" stop-color="#873310" stop-opacity="0.50"/>
+      <stop offset="0.48" stop-color="#541e09" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rust-bl" cx="0.04" cy="0.96" r="0.18">
+      <stop offset="0" stop-color="#7c2e0e" stop-opacity="0.46"/>
+      <stop offset="0.5" stop-color="#4d1b08" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rust-bottom-rim" cx="0.52" cy="1.0" r="0.34">
+      <stop offset="0" stop-color="#7a2d0e" stop-opacity="0.44"/>
+      <stop offset="0.5" stop-color="#4a1a08" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rust-top-seam" cx="0.50" cy="0.02" r="0.16">
+      <stop offset="0" stop-color="#782c0e" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#491907" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bolt-rust" cx="0.46" cy="0.44" r="0.52">
+      <stop offset="0.2" stop-color="#963a13" stop-opacity="0.62"/>
+      <stop offset="0.58" stop-color="#5a200a" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3a1406" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rust-texture" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="4" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.56  0 0 0 0 0.21  0 0 0 0 0.06  0 0 0 0.42 0" result="oxide"/>
+      <feComposite in="oxide" in2="disp" operator="in" result="grain"/>
+      <feMerge>
+        <feMergeNode in="disp"/>
+        <feMergeNode in="grain"/>
+      </feMerge>
+    </filter>
+    <clipPath id="chassis-outer-clip">
+      <rect x="1" y="1" width="898" height="266" rx="5.5"/>
+    </clipPath>
+
     <!-- Reusable machined slotted hex-bolt screw -->
     <g id="screw">
+      <circle cx="0.8" cy="1.4" r="9.5" fill="url(#bolt-rust)"/>
       <circle cx="0" cy="0" r="4.2" fill="#0b0c0f" stroke="#2d3139" stroke-width="0.9"/>
       <circle cx="0" cy="0" r="2.7" fill="#252930" stroke="#474d56" stroke-width="0.6"/>
       <line x1="-1.8" y1="-1.2" x2="1.8" y2="1.2" stroke="#0d0e11" stroke-width="0.9"/>
@@ -157,6 +203,22 @@
   <!-- Outer machined-steel instrument chassis -->
   <rect x="0.75" y="0.75" width="898.5" height="266.5" rx="6" fill="url(#chassis-bg)" stroke="#333840" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="897" height="265" rx="5.5" fill="url(#brushed)"/>
+
+
+  <!-- Subtle weathered-lab rust patina on outer chassis corners & lower rim (kept off text & glass cavity) -->
+  <g clip-path="url(#chassis-outer-clip)" filter="url(#rust-texture)">
+    <rect width="900" height="268" fill="url(#rust-tl)"/>
+    <rect width="900" height="268" fill="url(#rust-br)"/>
+    <rect width="900" height="268" fill="url(#rust-bl)"/>
+    <rect width="900" height="268" fill="url(#rust-bottom-rim)"/>
+    <rect width="900" height="268" fill="url(#rust-top-seam)"/>
+  </g>
+  <g fill="#9e3e14" opacity="0.34">
+    <rect x="9" y="16" width="2" height="1.5"/><rect x="18" y="8" width="2.5" height="1.5"/>
+    <rect x="441" y="9" width="2" height="1.5"/><rect x="454" y="256" width="2.5" height="1.5"/>
+    <rect x="879" y="250" width="2" height="1.5"/><rect x="864" y="258" width="3" height="1.5"/>
+    <rect x="26" y="257" width="2.5" height="1.5"/>
+  </g>
 
   <!-- Subtle top inner machined groove -->
   <line x1="12" y1="8" x2="888" y2="8" stroke="#262a31" stroke-width="1"/>
