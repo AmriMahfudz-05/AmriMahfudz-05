@@ -1,64 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="224" viewBox="0 0 900 224" role="img" aria-label="Amri Mahfudz: Rust terminal apps, numerical simulations, and an animated cyberpunk T-Rex runner">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Amri Mahfudz: Rust terminal tools, numerical simulations, and an animated cyberpunk T-Rex runner">
   <defs>
-    <!-- Outer chamfered chassis clip (identity motif: 16px 45-deg industrial corners) -->
+    <!-- Outer stepped cyberdeck chassis clip (45-deg industrial chamfers) -->
     <clipPath id="chassis-clip">
-      <polygon points="0,16 16,0 884,0 900,16 900,208 884,224 16,224 0,208"/>
+      <polygon points="0,18 18,0 882,0 900,18 900,222 882,240 18,240 0,222"/>
     </clipPath>
 
-    <!-- Recessed arcade viewport clip (348 x 160) -->
+    <!-- Recessed arcade CRT viewport clip (356 x 176) -->
     <clipPath id="dino-clip">
-      <polygon points="1,1 335.5,1 347,12.5 347,147.5 335.5,159 1,159"/>
+      <polygon points="1,1 341.5,1 355,14.5 355,161.5 341.5,175 1,175"/>
     </clipPath>
 
+    <!-- Industrial diagonal hazard trim (used only on left hardware bevel) -->
+    <pattern id="hazard" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="5" height="10" fill="#fcee0a"/>
+    </pattern>
+
+    <!-- Subtle CRT scanlines (scoped strictly inside arcade monitor glass) -->
+    <pattern id="crt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.032"/>
+    </pattern>
+
+    <!-- Ground horizon fade inside arcade viewport -->
     <linearGradient id="ground-glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00d9ff" stop-opacity="0.14"/>
+      <stop offset="0" stop-color="#00d9ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#00d9ff" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- Stepped underline gradient under display name -->
+    <linearGradient id="name-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcee0a"/>
+      <stop offset="0.34" stop-color="#fcee0a"/>
+      <stop offset="0.35" stop-color="#00d9ff" stop-opacity="0.75"/>
       <stop offset="1" stop-color="#00d9ff" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Cyberpunk obstacles aligned to ground y=132 -->
-    <!-- Obstacle 1: Tall cyber-cactus (16x28, y=104..132) -->
+    <!-- Cyberpunk obstacles aligned to ground y=144 inside 356x176 viewport -->
+    <!-- Obstacle 1: Tall cyber-cactus (16x28, y=116..144) -->
     <g id="obs-tall">
-      <rect x="6" y="104" width="4" height="28" fill="#ff335c"/>
-      <rect x="0" y="112" width="4" height="10" fill="#ff335c"/>
-      <rect x="2" y="120" width="4" height="4" fill="#ff335c"/>
-      <rect x="12" y="108" width="4" height="12" fill="#ff335c"/>
-      <rect x="10" y="118" width="4" height="4" fill="#ff335c"/>
-      <rect x="6" y="104" width="4" height="2" fill="#fcee0a"/>
-      <rect x="0" y="112" width="4" height="2" fill="#fcee0a"/>
-      <rect x="12" y="108" width="4" height="2" fill="#fcee0a"/>
+      <rect x="6" y="116" width="4" height="28" fill="#ff335c"/>
+      <rect x="0" y="124" width="4" height="10" fill="#ff335c"/>
+      <rect x="2" y="132" width="4" height="4" fill="#ff335c"/>
+      <rect x="12" y="120" width="4" height="12" fill="#ff335c"/>
+      <rect x="10" y="130" width="4" height="4" fill="#ff335c"/>
+      <rect x="6" y="116" width="4" height="2" fill="#fcee0a"/>
+      <rect x="0" y="124" width="4" height="2" fill="#fcee0a"/>
+      <rect x="12" y="120" width="4" height="2" fill="#fcee0a"/>
     </g>
 
-    <!-- Obstacle 2: Twin cyber-cacti cluster (26x22, y=110..132) -->
+    <!-- Obstacle 2: Twin cyber-cacti cluster (26x22, y=122..144) -->
     <g id="obs-twin">
-      <rect x="4" y="110" width="4" height="22" fill="#ff335c"/>
-      <rect x="0" y="116" width="2" height="8" fill="#ff335c"/>
-      <rect x="0" y="122" width="4" height="2" fill="#ff335c"/>
-      <rect x="10" y="114" width="2" height="8" fill="#ff335c"/>
-      <rect x="8" y="120" width="4" height="2" fill="#ff335c"/>
-      <rect x="18" y="114" width="4" height="18" fill="#ff335c"/>
-      <rect x="14" y="120" width="2" height="6" fill="#ff335c"/>
-      <rect x="14" y="124" width="4" height="2" fill="#ff335c"/>
-      <rect x="24" y="118" width="2" height="6" fill="#ff335c"/>
-      <rect x="22" y="122" width="4" height="2" fill="#ff335c"/>
-      <rect x="4" y="110" width="4" height="2" fill="#fcee0a"/>
-      <rect x="18" y="114" width="4" height="2" fill="#fcee0a"/>
+      <rect x="4" y="122" width="4" height="22" fill="#ff335c"/>
+      <rect x="0" y="128" width="2" height="8" fill="#ff335c"/>
+      <rect x="0" y="134" width="4" height="2" fill="#ff335c"/>
+      <rect x="10" y="126" width="2" height="8" fill="#ff335c"/>
+      <rect x="8" y="132" width="4" height="2" fill="#ff335c"/>
+      <rect x="18" y="126" width="4" height="18" fill="#ff335c"/>
+      <rect x="14" y="132" width="2" height="6" fill="#ff335c"/>
+      <rect x="14" y="136" width="4" height="2" fill="#ff335c"/>
+      <rect x="24" y="130" width="2" height="6" fill="#ff335c"/>
+      <rect x="22" y="134" width="4" height="2" fill="#ff335c"/>
+      <rect x="4" y="122" width="4" height="2" fill="#fcee0a"/>
+      <rect x="18" y="126" width="4" height="2" fill="#fcee0a"/>
     </g>
 
-    <!-- Obstacle 3: Cyber laser pylon (18x26, y=106..132) -->
+    <!-- Obstacle 3: Cyber laser pylon (18x26, y=118..144) -->
     <g id="obs-pylon">
-      <rect x="2" y="128" width="14" height="4" fill="#ff335c"/>
-      <rect x="6" y="106" width="6" height="22" fill="#ff335c"/>
-      <rect x="0" y="114" width="4" height="8" fill="#ff335c"/>
-      <rect x="2" y="120" width="4" height="4" fill="#ff335c"/>
-      <rect x="14" y="112" width="4" height="10" fill="#ff335c"/>
-      <rect x="12" y="120" width="4" height="4" fill="#ff335c"/>
-      <rect x="6" y="106" width="6" height="2" fill="#fcee0a"/>
-      <rect x="8" y="114" width="2" height="10" fill="#07090e"/>
+      <rect x="2" y="140" width="14" height="4" fill="#ff335c"/>
+      <rect x="6" y="118" width="6" height="22" fill="#ff335c"/>
+      <rect x="0" y="126" width="4" height="8" fill="#ff335c"/>
+      <rect x="2" y="132" width="4" height="4" fill="#ff335c"/>
+      <rect x="14" y="124" width="4" height="10" fill="#ff335c"/>
+      <rect x="12" y="132" width="4" height="4" fill="#ff335c"/>
+      <rect x="6" y="118" width="6" height="2" fill="#fcee0a"/>
+      <rect x="8" y="126" width="2" height="10" fill="#07090e"/>
     </g>
   </defs>
 
   <style>
-    .skyline   { animation: scroll-sky 14s linear infinite; }
+    .skyline   { animation: scroll-sky 15s linear infinite; }
+    .drone     { animation: fly-drone 7.2s linear infinite; }
     .ground    { animation: scroll-ground 1.2s linear infinite; }
     .obstacles { animation: scroll-obs 3.6s linear infinite; }
     .dino-jump { animation: dino-jump 3.6s infinite; }
@@ -67,7 +87,11 @@
 
     @keyframes scroll-sky {
       from { transform: translateX(0); }
-      to   { transform: translateX(-348px); }
+      to   { transform: translateX(-356px); }
+    }
+    @keyframes fly-drone {
+      from { transform: translateX(160px); }
+      to   { transform: translateX(-280px); }
     }
     @keyframes scroll-ground {
       from { transform: translateX(0); }
@@ -78,25 +102,25 @@
       to   { transform: translateX(-540px); }
     }
     @keyframes dino-jump {
-      0%, 8.5%   { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      16.7%      { transform: translateY(-50px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
-      24.9%, 38.6% { transform: translateY(0);   animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      47.2%      { transform: translateY(-46px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
-      55.8%, 71.4% { transform: translateY(0);   animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
-      79.8%      { transform: translateY(-48px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      0%, 8.5%     { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      16.7%        { transform: translateY(-50px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      24.9%, 38.6% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      47.2%        { transform: translateY(-46px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
+      55.8%, 71.4% { transform: translateY(0);     animation-timing-function: cubic-bezier(0.15, 0.65, 0.35, 1); }
+      79.8%        { transform: translateY(-48px); animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.35); }
       88.2%, 100%  { transform: translateY(0); }
     }
     @keyframes stride-a {
-      0%, 49.9%   { opacity: 1; }
-      50%, 100%   { opacity: 0; }
+      0%, 49.9% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
     @keyframes stride-b {
-      0%, 49.9%   { opacity: 0; }
-      50%, 100%   { opacity: 1; }
+      0%, 49.9% { opacity: 0; }
+      50%, 100% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .skyline, .ground, .obstacles, .dino-jump, .leg-a, .leg-b {
+      .skyline, .drone, .ground, .obstacles, .dino-jump, .leg-a, .leg-b {
         animation: none !important;
       }
       .leg-a { opacity: 1; }
@@ -105,72 +129,134 @@
   </style>
 
   <g clip-path="url(#chassis-clip)">
-    <!-- Clean matte carbon plate (no decorative grid or scanlines) -->
-    <rect width="900" height="224" fill="#0b0e14"/>
+    <!-- Primary matte carbon chassis -->
+    <rect width="900" height="240" fill="#0b0e14"/>
 
-    <!-- LEFT ZONE: Quiet typographic identity block (optically centered with right viewport y=32..192) -->
-    <text x="44" y="76"
-          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="38" font-weight="700" letter-spacing="0.4" fill="#edf2f7">Amri Mahfudz</text>
+    <!-- Recessed left faceplate with angled 45-deg industrial seam -->
+    <polygon points="0,0 500,0 478,240 0,240" fill="#0f141e"/>
+    <line x1="500" y1="0" x2="478" y2="240" stroke="#253145" stroke-width="1.2"/>
 
-    <text x="44" y="110"
-          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="14.5" font-weight="400" fill="#b4c0d0">Rust terminal tools and numerical simulations.</text>
+    <!-- Subtle hardware PCB trace lines framing left chassis corners (identity motif) -->
+    <g fill="none" stroke="#1e2a3d" stroke-width="1.2">
+      <polyline points="268,26 420,26 436,42 486,42"/>
+      <circle cx="486" cy="42" r="2.5" fill="#0f141e" stroke="#2d405c"/>
+      <polyline points="310,214 446,214 462,198 480,198"/>
+      <circle cx="310" cy="214" r="2.5" fill="#0f141e" stroke="#2d405c"/>
+    </g>
 
-    <line x1="44" y1="134" x2="452" y2="134" stroke="#222c3c" stroke-width="1"/>
+    <!-- Left-edge industrial hazard strip inside recessed rail -->
+    <rect x="0" y="54" width="8" height="132" fill="#0b0e14"/>
+    <rect x="0" y="64" width="6" height="44" fill="url(#hazard)"/>
+    <rect x="0" y="114" width="6" height="10" fill="#00d9ff" opacity="0.7"/>
 
-    <text x="44" y="160"
+    <!-- Top-left black-on-yellow cyberdeck nameplate tab (Cyberpunk 2077 / Akira street-hardware motif) -->
+    <polygon points="36,24 188,24 198,34 198,46 36,46" fill="#fcee0a"/>
+    <text x="48" y="39"
           font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-          font-size="12" fill="#9fb0c4">Rust · Python · TypeScript</text>
+          font-size="11" font-weight="700" letter-spacing="1.4" fill="#0b0e14">AMRIMAHFUDZ-05</text>
 
-    <text x="44" y="182"
+    <!-- Subtle cyber-cyan chassis rail notch next to nameplate -->
+    <rect x="206" y="34" width="44" height="3" fill="#00d9ff" opacity="0.75"/>
+    <rect x="254" y="34" width="8" height="3" fill="#2c3b52"/>
+
+    <!-- Main display wordmark with crisp 2px hard offset shadow (retro cyberdeck print, zero blur) -->
+    <text x="38" y="104"
           font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="12" fill="#8d9cb0">@AmriMahfudz-05 · Indonesia (UTC+7)</text>
+          font-size="40" font-weight="800" letter-spacing="1.8" fill="#00d9ff" opacity="0.28">AMRI MAHFUDZ</text>
+    <text x="36" y="102"
+          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+          font-size="40" font-weight="800" letter-spacing="1.8" fill="#f4f7fb">AMRI MAHFUDZ</text>
 
-    <!-- RIGHT ZONE: Focal point: Cyberpunk Offline T-Rex Runner (348 x 160) -->
-    <g transform="translate(516, 32)">
-      <polygon points="0,0 336,0 348,12 348,148 336,160 0,160" fill="#07090e" stroke="#283447" stroke-width="1"/>
+    <!-- Stepped cyber-yellow to cyan technical divider -->
+    <rect x="36" y="114" width="396" height="2.5" fill="url(#name-rule)"/>
+    <polygon points="36,114 92,114 86,120 36,120" fill="#fcee0a"/>
+
+    <!-- Crisp human role line -->
+    <text x="36" y="144"
+          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+          font-size="14" font-weight="500" fill="#cdd7e5">Rust terminal tools &amp; numerical simulations</text>
+
+    <!-- Beveled chamfered stack modules (angular hardware chips, NOT rounded AI pill badges) -->
+    <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8">
+      <polygon points="36,162 96,162 102,168 102,186 42,186 36,180" fill="#0b0e14" stroke="#00d9ff" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="69" y="178" text-anchor="middle" fill="#00d9ff">RUST</text>
+
+      <polygon points="112,162 186,162 192,168 192,186 118,186 112,180" fill="#0b0e14" stroke="#364761" stroke-width="1"/>
+      <text x="152" y="178" text-anchor="middle" fill="#d3deec">PYTHON</text>
+
+      <polygon points="202,162 304,162 310,168 310,186 208,186 202,180" fill="#0b0e14" stroke="#364761" stroke-width="1"/>
+      <text x="256" y="178" text-anchor="middle" fill="#d3deec">TYPESCRIPT</text>
+    </g>
+
+    <!-- Grounded location metadata -->
+    <text x="36" y="216"
+          font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+          font-size="11" letter-spacing="1" fill="#95a5b8">INDONESIA // UTC+07</text>
+
+    <!-- RIGHT ZONE: Embedded Cyberpunk CRT Arcade Monitor (356 x 176 at x=512, y=32) -->
+    <g transform="translate(512, 32)">
+      <!-- Outer recessed screen bezel -->
+      <polygon points="0,0 342,0 356,14 356,162 342,176 0,176" fill="#07090e" stroke="#2c3a50" stroke-width="1.2"/>
 
       <g clip-path="url(#dino-clip)">
-        <!-- Subtle parallax city skyline (348px seamless loop) -->
-        <g class="skyline" opacity="0.52">
+        <!-- Distant Night City parallax skyline (356px seamless loop) -->
+        <g class="skyline" opacity="0.62">
           <g id="skyline-chunk">
-            <rect x="14" y="94" width="22" height="38" fill="#131b29"/>
-            <rect x="18" y="100" width="3" height="2" fill="#00d9ff" opacity="0.4"/>
-            <rect x="26" y="108" width="3" height="2" fill="#fcee0a" opacity="0.35"/>
-            <rect x="44" y="78" width="18" height="54" fill="#111826"/>
-            <rect x="52" y="70" width="2" height="8" fill="#1f2b42"/>
-            <rect x="48" y="86" width="4" height="2" fill="#00d9ff" opacity="0.35"/>
-            <rect x="68" y="102" width="26" height="30" fill="#141c2c"/>
-            <rect x="110" y="74" width="24" height="58" fill="#111826"/>
-            <rect x="116" y="82" width="4" height="2" fill="#fcee0a" opacity="0.35"/>
-            <rect x="140" y="92" width="20" height="40" fill="#151e30"/>
-            <rect x="178" y="84" width="30" height="48" fill="#111826"/>
-            <rect x="186" y="92" width="5" height="2" fill="#ff335c" opacity="0.4"/>
-            <rect x="218" y="70" width="20" height="62" fill="#131b29"/>
-            <rect x="227" y="60" width="2" height="10" fill="#1f2b42"/>
-            <rect x="246" y="98" width="28" height="34" fill="#141c2c"/>
-            <rect x="288" y="80" width="24" height="52" fill="#111826"/>
-            <rect x="296" y="88" width="4" height="2" fill="#00d9ff" opacity="0.35"/>
-            <rect x="318" y="96" width="18" height="36" fill="#151e30"/>
+            <rect x="12" y="102" width="22" height="42" fill="#131c2b"/>
+            <rect x="16" y="108" width="3" height="2" fill="#00d9ff" opacity="0.5"/>
+            <rect x="24" y="116" width="3" height="2" fill="#fcee0a" opacity="0.45"/>
+            <rect x="42" y="84" width="20" height="60" fill="#111928"/>
+            <rect x="51" y="74" width="2" height="10" fill="#21304a"/>
+            <rect x="51" y="74" width="2" height="2" fill="#ff335c" opacity="0.8"/>
+            <rect x="47" y="92" width="4" height="2" fill="#00d9ff" opacity="0.45"/>
+            <rect x="47" y="102" width="4" height="2" fill="#00d9ff" opacity="0.35"/>
+            <rect x="68" y="110" width="26" height="34" fill="#151f31"/>
+            <rect x="108" y="78" width="26" height="66" fill="#121a2a"/>
+            <rect x="114" y="86" width="6" height="2" fill="#fcee0a" opacity="0.5"/>
+            <rect x="124" y="98" width="4" height="2" fill="#00d9ff" opacity="0.4"/>
+            <rect x="140" y="98" width="22" height="46" fill="#162134"/>
+            <rect x="178" y="88" width="30" height="56" fill="#111928"/>
+            <rect x="186" y="96" width="6" height="2" fill="#ff335c" opacity="0.55"/>
+            <rect x="196" y="106" width="4" height="2" fill="#00d9ff" opacity="0.4"/>
+            <rect x="218" y="72" width="22" height="72" fill="#131c2b"/>
+            <rect x="228" y="60" width="2" height="12" fill="#21304a"/>
+            <rect x="228" y="60" width="2" height="2" fill="#fcee0a" opacity="0.75"/>
+            <rect x="223" y="82" width="4" height="2" fill="#00d9ff" opacity="0.45"/>
+            <rect x="248" y="106" width="28" height="38" fill="#151f31"/>
+            <rect x="288" y="86" width="26" height="58" fill="#121a2a"/>
+            <rect x="296" y="94" width="5" height="2" fill="#00d9ff" opacity="0.45"/>
+            <rect x="304" y="104" width="4" height="2" fill="#fcee0a" opacity="0.4"/>
+            <rect x="320" y="102" width="22" height="42" fill="#162134"/>
           </g>
-          <use href="#skyline-chunk" x="348"/>
+          <use href="#skyline-chunk" x="356"/>
         </g>
 
-        <!-- Ground plane glow & horizon line -->
-        <rect x="0" y="132" width="348" height="27" fill="url(#ground-glow)"/>
-        <line x1="0" y1="132" x2="348" y2="132" stroke="#00d9ff" stroke-opacity="0.7" stroke-width="1.2"/>
+        <!-- High-altitude pixel cyber-drone passing overhead (pure background atmosphere, y=38) -->
+        <g class="drone">
+          <rect x="234" y="38" width="12" height="2" fill="#ff335c" opacity="0.85"/>
+          <rect x="230" y="40" width="20" height="2" fill="#00d9ff" opacity="0.85"/>
+          <rect x="236" y="42" width="8" height="2" fill="#00d9ff" opacity="0.65"/>
+          <rect x="238" y="40" width="4" height="2" fill="#fcee0a"/>
+        </g>
 
-        <!-- Scrolling ground pebbles (180px seamless loop) -->
+        <!-- Cyber-highway horizon & recessed perspective deck under ground y=144 -->
+        <rect x="0" y="144" width="356" height="31" fill="url(#ground-glow)"/>
+        <line x1="0" y1="154" x2="356" y2="154" stroke="#00d9ff" stroke-opacity="0.16" stroke-width="1"/>
+        <line x1="0" y1="166" x2="356" y2="166" stroke="#00d9ff" stroke-opacity="0.10" stroke-width="1"/>
+
+        <!-- Crisp neon cyan ground line -->
+        <line x1="0" y1="144" x2="356" y2="144" stroke="#00d9ff" stroke-opacity="0.85" stroke-width="1.4"/>
+
+        <!-- Scrolling cyber-highway road ticks & pebbles (180px seamless loop) -->
         <g class="ground">
           <g id="ground-chunk">
-            <rect x="10" y="138" width="14" height="1.5" fill="#2c3e59"/>
-            <rect x="38" y="142" width="6" height="1.5" fill="#00d9ff" opacity="0.35"/>
-            <rect x="58" y="137" width="22" height="1.5" fill="#24334b"/>
-            <rect x="94" y="145" width="8" height="1.5" fill="#2c3e59"/>
-            <rect x="114" y="139" width="16" height="1.5" fill="#00d9ff" opacity="0.3"/>
-            <rect x="146" y="143" width="10" height="1.5" fill="#24334b"/>
-            <rect x="166" y="138" width="6" height="1.5" fill="#fcee0a" opacity="0.3"/>
+            <rect x="10" y="150" width="14" height="1.5" fill="#2c4466"/>
+            <rect x="38" y="156" width="8" height="1.5" fill="#00d9ff" opacity="0.45"/>
+            <rect x="58" y="149" width="22" height="1.5" fill="#233754"/>
+            <rect x="94" y="160" width="10" height="1.5" fill="#2c4466"/>
+            <rect x="114" y="152" width="16" height="1.5" fill="#00d9ff" opacity="0.38"/>
+            <rect x="146" y="158" width="12" height="1.5" fill="#233754"/>
+            <rect x="166" y="150" width="6" height="1.5" fill="#fcee0a" opacity="0.4"/>
           </g>
           <use href="#ground-chunk" x="180"/>
           <use href="#ground-chunk" x="360"/>
@@ -186,9 +272,9 @@
           <use href="#obs-pylon" x="1028"/>
         </g>
 
-        <!-- Cyberpunk T-Rex (standing box: x=46..86, y=88..132) -->
+        <!-- Cyberpunk T-Rex (standing box: x=46..86, y=100..144) -->
         <g class="dino-jump">
-          <g transform="translate(46, 88)">
+          <g transform="translate(46, 100)">
             <!-- Head -->
             <rect x="22" y="0" width="16" height="2" fill="#00d9ff"/>
             <rect x="20" y="2" width="20" height="8" fill="#00d9ff"/>
@@ -233,21 +319,32 @@
           </g>
         </g>
 
-        <!-- Minimal arcade viewport label (honest, zero fabricated numbers) -->
-        <text x="12" y="18"
+        <!-- Scoped CRT scanline glass texture inside arcade monitor only -->
+        <rect width="356" height="176" fill="url(#crt-scan)"/>
+
+        <!-- Monitor top HUD bar (honest non-numeric label + pixel offline mark) -->
+        <rect x="0" y="0" width="356" height="24" fill="#07090e" fill-opacity="0.78"/>
+        <line x1="0" y1="24" x2="356" y2="24" stroke="#1b2638" stroke-width="1"/>
+        <text x="12" y="15.5"
               font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
-              font-size="10" letter-spacing="0.8" fill="#8d9cb0">OFFLINE RUNNER</text>
+              font-size="10" font-weight="600" letter-spacing="1" fill="#9fb0c4">OFFLINE // T-REX</text>
+        <text x="332" y="15.5" text-anchor="end"
+              font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+              font-size="10" font-weight="600" letter-spacing="0.8" fill="#fcee0a">NO NET</text>
       </g>
 
-      <!-- Crisp inset viewport frame -->
-      <polygon points="0,0 336,0 348,12 348,148 336,160 0,160" fill="none" stroke="#283447" stroke-width="1"/>
+      <!-- Crisp inset monitor frame + corner brackets -->
+      <polygon points="0,0 342,0 356,14 356,162 342,176 0,176" fill="none" stroke="#2c3a50" stroke-width="1.2"/>
+      <path d="M0,18 L0,0 L18,0" fill="none" stroke="#00d9ff" stroke-width="1.6"/>
+      <path d="M356,144 L356,162 L342,176 L324,176" fill="none" stroke="#fcee0a" stroke-width="1.6"/>
     </g>
   </g>
 
   <!-- Outer chamfered border -->
-  <polygon points="0.75,16.25 16.25,0.75 883.75,0.75 899.25,16.25 899.25,207.75 883.75,223.25 16.25,223.25 0.75,207.75"
-           fill="none" stroke="#283447" stroke-width="1.5"/>
+  <polygon points="0.75,18.25 18.25,0.75 881.75,0.75 899.25,18.25 899.25,221.75 881.75,239.25 18.25,239.25 0.75,221.75"
+           fill="none" stroke="#283549" stroke-width="1.5"/>
 
-  <!-- Single deliberate accent corner (top-left chamfer only) -->
-  <path d="M0.75,40 L0.75,16.25 L16.25,0.75 L48,0.75" fill="none" stroke="#fcee0a" stroke-width="2" stroke-linejoin="miter"/>
+  <!-- Deliberate chamfer corner brackets -->
+  <path d="M0.75,46 L0.75,18.25 L18.25,0.75 L56,0.75" fill="none" stroke="#fcee0a" stroke-width="2.2" stroke-linejoin="miter"/>
+  <path d="M899.25,194 L899.25,221.75 L881.75,239.25 L844,239.25" fill="none" stroke="#00d9ff" stroke-width="2" stroke-linejoin="miter"/>
 </svg>

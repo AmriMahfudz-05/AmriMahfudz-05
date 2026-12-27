@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Amri Mahfudz: Rust terminal tools, numerical simulations, and an animated cyberpunk T-Rex runner" width="900" height="224" />
+  <img src="assets/banner.svg" alt="Amri Mahfudz: Rust terminal tools, numerical simulations, and an animated cyberpunk T-Rex runner" width="900" height="240" />
 </p>
 
 I build Rust terminal tools and numerical simulations in Indonesia. Outside the terminal, I make small web apps for solar physics and document OCR.
