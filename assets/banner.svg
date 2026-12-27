@@ -171,11 +171,6 @@
     <rect x="36" y="114" width="396" height="2.5" fill="url(#name-rule)"/>
     <polygon points="36,114 92,114 86,120 36,120" fill="#fcee0a"/>
 
-    <!-- Crisp human role line -->
-    <text x="36" y="144"
-          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-          font-size="14" font-weight="500" fill="#cdd7e5">Rust terminal tools &amp; numerical simulations</text>
-
     <!-- Beveled chamfered stack modules (angular hardware chips, NOT rounded AI pill badges) -->
     <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8">
       <polygon points="36,162 96,162 102,168 102,186 42,186 36,180" fill="#0b0e14" stroke="#00d9ff" stroke-opacity="0.65" stroke-width="1"/>
