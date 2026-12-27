@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="86" viewBox="0 0 900 86" role="img" aria-label="nelder-mead-tui: 100D Nelder-Mead optimizer in Ratatui with Rayon and TrueColor 2D and 3D plots (Rust)">
+  <defs>
+    <linearGradient id="rack-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1f25"/>
+      <stop offset="1" stop-color="#121419"/>
+    </linearGradient>
+    <pattern id="brushed" width="8" height="4" patternUnits="userSpaceOnUse">
+      <rect width="8" height="1" y="0" fill="#ffffff" fill-opacity="0.018"/>
+      <rect width="8" height="1" y="2" fill="#000000" fill-opacity="0.06"/>
+    </pattern>
+    <g id="screw">
+      <circle cx="0" cy="0" r="3.6" fill="#0b0c0f" stroke="#2d3139" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="2.2" fill="#252930" stroke="#474d56" stroke-width="0.6"/>
+      <line x1="-1.5" y1="-1" x2="1.5" y2="1" stroke="#0d0e11" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="898.5" height="84.5" rx="6" fill="url(#rack-bg)" stroke="#333840" stroke-width="1.3"/>
+  <rect x="1.5" y="1.5" width="897" height="83" rx="5.5" fill="url(#brushed)"/>
+  <line x1="12" y1="2.2" x2="888" y2="2.2" stroke="#3a3f48" stroke-opacity="0.45" stroke-width="1"/>
+
+  <use href="#screw" x="13" y="13"/>
+  <use href="#screw" x="887" y="13"/>
+  <use href="#screw" x="13" y="73"/>
+  <use href="#screw" x="887" y="73"/>
+
+  <text x="30" y="36"
+        font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+        font-size="21" font-weight="700" letter-spacing="0.2" fill="#e5e9ef">nelder-mead-tui</text>
+  <text x="30" y="62"
+        font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+        font-size="14.5" font-weight="400" fill="#c4cad3">100D Nelder-Mead optimizer in Ratatui with Rayon and TrueColor 2D/3D plots</text>
+
+  <line x1="636" y1="16" x2="636" y2="70" stroke="#0c0e11" stroke-width="1.2"/>
+  <line x1="637.2" y1="16" x2="637.2" y2="70" stroke="#2c313a" stroke-width="0.9"/>
+
+  <circle cx="656" cy="43" r="4.5" fill="#ff981a"/>
+  <text x="670" y="47.5"
+        font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+        font-size="13" font-weight="500" fill="#d3d8e0">Rust</text>
+
+  <line x1="794" y1="16" x2="794" y2="70" stroke="#0c0e11" stroke-width="1.2"/>
+  <line x1="795.2" y1="16" x2="795.2" y2="70" stroke="#2c313a" stroke-width="0.9"/>
+
+  <text x="814" y="47.5"
+        font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+        font-size="13" font-weight="700" letter-spacing="0.8" fill="#ff981a">OPEN</text>
+  <path d="M857,38.5 L862,43 L857,47.5" fill="none" stroke="#ff981a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
