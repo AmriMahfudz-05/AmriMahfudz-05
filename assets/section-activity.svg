@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="36" viewBox="0 0 900 36" role="img" aria-label="Activity log">
+  <defs>
+    <linearGradient id="rail-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22262d"/>
+      <stop offset="1" stop-color="#14161b"/>
+    </linearGradient>
+    <g id="mini-screw">
+      <circle cx="0" cy="0" r="3" fill="#0b0c0f" stroke="#323740" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="1.8" fill="#2c313a"/>
+      <line x1="-1.2" y1="-0.8" x2="1.2" y2="0.8" stroke="#0c0e11" stroke-width="0.7"/>
+    </g>
+  </defs>
+
+  <line x1="0" y1="18" x2="900" y2="18" stroke="#2c313a" stroke-width="1.2"/>
+  <line x1="0" y1="19.2" x2="900" y2="19.2" stroke="#0b0c0f" stroke-width="1"/>
+
+  <rect x="0.75" y="4.75" width="168" height="26.5" rx="4" fill="url(#rail-bg)" stroke="#3e444e" stroke-width="1.2"/>
+  <use href="#mini-screw" x="11" y="18"/>
+  <use href="#mini-screw" x="157.75" y="18"/>
+
+  <text x="84.5" y="22" text-anchor="middle"
+        font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace"
+        font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#d8dce2">ACTIVITY // LOG</text>
+</svg>

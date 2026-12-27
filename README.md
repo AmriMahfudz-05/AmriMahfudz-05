@@ -19,3 +19,11 @@
   <br />
   <a href="https://github.com/AmriMahfudz-05/unlimited-ocr-web"><img src="assets/repo-ocr.svg" alt="unlimited-ocr-web: Converts PDFs and images to Markdown and LaTeX with PDF.js, MathJax, and Gemini (TypeScript)" width="900" height="86" /></a>
 </p>
+
+<p align="center">
+  <img src="assets/section-activity.svg" alt="Activity log" width="900" height="36" />
+</p>
+
+<p align="center">
+  <img src="assets/activity.svg" alt="AmriMahfudz-05 GitHub contribution matrix rendered in Nixie plasma orange" width="900" height="214" />
+</p>

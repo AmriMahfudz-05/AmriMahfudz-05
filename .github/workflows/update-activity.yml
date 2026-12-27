@@ -1,0 +1,34 @@
+name: Update Nixie activity graph
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-activity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Nixie activity SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: AmriMahfudz-05
+        run: python3 scripts/generate_activity.py --output assets/activity.svg
+
+      - name: Commit updated SVG if changed
+        run: |
+          if git diff --quiet assets/activity.svg; then
+            echo "No changes in assets/activity.svg"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity.svg
+          git commit -m "chore(activity): refresh Nixie contribution graph"
+          git push
