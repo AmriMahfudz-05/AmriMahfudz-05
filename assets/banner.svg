@@ -20,6 +20,14 @@
       <rect width="4" height="1" fill="#ffffff" fill-opacity="0.032"/>
     </pattern>
 
+    <!-- Smooth surface gradient separating left identity zone from right arcade zone (R-01: hierarchy transition) -->
+    <linearGradient id="surface-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#111722"/>
+      <stop offset="0.44" stop-color="#101520"/>
+      <stop offset="0.62" stop-color="#0b0e14"/>
+      <stop offset="1" stop-color="#0b0e14"/>
+    </linearGradient>
+
     <!-- Ground horizon fade inside arcade viewport -->
     <linearGradient id="ground-glow" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#00d9ff" stop-opacity="0.22"/>
@@ -129,19 +137,16 @@
   </style>
 
   <g clip-path="url(#chassis-clip)">
-    <!-- Primary matte carbon chassis -->
-    <rect width="900" height="240" fill="#0b0e14"/>
+    <!-- Primary matte carbon chassis with smooth left-to-right surface gradient -->
+    <rect width="900" height="240" fill="url(#surface-fade)"/>
 
-    <!-- Recessed left faceplate with angled 45-deg industrial seam -->
-    <polygon points="0,0 500,0 478,240 0,240" fill="#0f141e"/>
-    <line x1="500" y1="0" x2="478" y2="240" stroke="#253145" stroke-width="1.2"/>
-
-    <!-- Subtle hardware PCB trace lines framing left chassis corners (identity motif) -->
+    <!-- Subtle hardware PCB trace lines framing left chassis corners -->
     <g fill="none" stroke="#1e2a3d" stroke-width="1.2">
-      <polyline points="268,26 420,26 436,42 486,42"/>
-      <circle cx="486" cy="42" r="2.5" fill="#0f141e" stroke="#2d405c"/>
-      <polyline points="310,214 446,214 462,198 480,198"/>
-      <circle cx="310" cy="214" r="2.5" fill="#0f141e" stroke="#2d405c"/>
+      <polyline points="268,26 416,26 432,42 468,42"/>
+      <circle cx="468" cy="42" r="2.5" fill="#101520" stroke="#2d405c"/>
+      <polyline points="310,214 432,214 448,198 468,198"/>
+      <circle cx="310" cy="214" r="2.5" fill="#101520" stroke="#2d405c"/>
+      <circle cx="468" cy="198" r="2.5" fill="#0f141e" stroke="#2d405c"/>
     </g>
 
     <!-- Left-edge industrial hazard strip inside recessed rail -->
@@ -170,6 +175,11 @@
     <!-- Stepped cyber-yellow to cyan technical divider -->
     <rect x="36" y="114" width="396" height="2.5" fill="url(#name-rule)"/>
     <polygon points="36,114 92,114 86,120 36,120" fill="#fcee0a"/>
+
+    <!-- Crisp human role line -->
+    <text x="36" y="144"
+          font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+          font-size="14" font-weight="500" fill="#cdd7e5">Rust terminal tools &amp; numerical simulations</text>
 
     <!-- Beveled chamfered stack modules (angular hardware chips, NOT rounded AI pill badges) -->
     <g font-family="ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8">
