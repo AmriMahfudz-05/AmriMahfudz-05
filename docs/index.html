@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amri Mahfudz: Event Horizon</title>
-  <meta name="theme-color" content="#050608" />
+  <meta name="theme-color" content="#0d1117" />
   <noscript>
     <meta http-equiv="refresh" content="0;url=https://github.com/AmriMahfudz-05" />
   </noscript>
@@ -18,7 +18,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #050608;
+      background: #0d1117;
       overflow: hidden;
       color-scheme: dark;
     }
@@ -28,20 +28,79 @@
       inset: 0;
       width: 100vw;
       height: 100svh;
-      background: #050608;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
       overflow: hidden;
+      background: #0d1117;
     }
 
     #singularity {
-      display: block;
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .profile-stage {
+      position: relative;
+      z-index: 10;
+      width: min(900px, calc(100vw - 32px));
+      padding: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 1%;
+      width: 100%;
+    }
+
+    .plate {
+      display: block;
+      height: auto;
+      will-change: transform, opacity, filter;
+      transform-origin: center center;
+    }
+
+    .banner-left { width: 49%; }
+    .banner-trex { width: 50%; }
+    .plate-full { width: 100%; }
+
+    @media (max-width: 600px) {
+      .profile-stage {
+        width: calc(100vw - 20px);
+        gap: 6px;
+        padding-top: 14px;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <canvas id="singularity" role="img" aria-label="Black hole transition returning to github.com/AmriMahfudz-05"></canvas>
+    <div id="profile-stage" class="profile-stage" aria-hidden="true">
+      <div class="banner-row">
+        <img class="plate banner-left" data-pull="0.06" src="assets/banner-left.svg" alt="" width="441" height="268" fetchpriority="high" />
+        <img class="plate banner-trex" data-pull="0.00" src="assets/banner-trex.svg" alt="" width="450" height="268" fetchpriority="high" />
+      </div>
+      <img class="plate plate-full" data-pull="0.11" src="assets/intro.svg" alt="" width="900" height="72" />
+      <img class="plate plate-full" data-pull="0.15" src="assets/section-index.svg" alt="" width="900" height="36" />
+      <img class="plate plate-full" data-pull="0.19" src="assets/repo-flypoke.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full" data-pull="0.24" src="assets/repo-nelder-mead.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full" data-pull="0.29" src="assets/repo-solargo.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full" data-pull="0.34" src="assets/repo-ocr.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full" data-pull="0.38" src="assets/section-activity.svg" alt="" width="900" height="36" />
+      <img class="plate plate-full" data-pull="0.42" src="assets/activity.svg" alt="" width="900" height="214" />
+    </div>
+
+    <canvas id="singularity" role="img" aria-label="Profile elements spiraling into a Nixie black hole before returning to github.com/AmriMahfudz-05"></canvas>
   </main>
 
   <script>
@@ -58,34 +117,62 @@
 
       const canvas = document.getElementById("singularity");
       const ctx = canvas.getContext("2d");
+      const plateNodes = Array.from(document.querySelectorAll(".plate"));
 
-      const T_IGNITE = 0.65;
-      const T_COLLAPSE = 2.05;
-      const T_DONE = 2.72;
+      const T_IGNITE = 0.55;
+      const T_COLLAPSE = 2.35;
+      const T_DONE = 2.95;
 
       let w = window.innerWidth;
       let h = window.innerHeight;
       let cx = w * 0.5;
-      let cy = h * 0.5;
+      let cy = h * 0.44;
+      let plates = [];
       let particles = [];
       let elapsed = 0;
       let lastTs = 0;
       let redirected = false;
 
-      function resize() {
+      function measureLayout() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = window.innerWidth;
         h = window.innerHeight;
-        cx = w * 0.5;
-        cy = h * 0.5;
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Reset transforms cleanly before measuring rest positions
+        for (const el of plateNodes) {
+          el.style.transform = "none";
+          el.style.opacity = "1";
+          el.style.filter = "none";
+        }
+
+        // Anchor the black hole gently toward center-right where the T-Rex tube sits, then pull to screen center
+        const trex = document.querySelector(".banner-trex");
+        const trexRect = trex ? trex.getBoundingClientRect() : null;
+        cx = trexRect && trexRect.width > 0 ? (trexRect.left + trexRect.width * 0.5) * 0.35 + (w * 0.5) * 0.65 : w * 0.5;
+        cy = Math.min(h * 0.44, trexRect && trexRect.height > 0 ? trexRect.top + trexRect.height * 0.85 : h * 0.44);
+
+        plates = plateNodes.map((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          const px = rect.left + rect.width * 0.5;
+          const py = rect.top + rect.height * 0.5;
+          const delay = parseFloat(el.dataset.pull || "0");
+          const spinDir = idx % 2 === 0 ? 1 : -1;
+          return {
+            el,
+            dx: cx - px,
+            dy: cy - py,
+            delay,
+            spin: (340 + idx * 45) * spinDir,
+          };
+        });
       }
 
       function seedParticles() {
-        const count = 280;
-        const maxR = Math.hypot(w, h) * 0.66;
+        const count = 260;
+        const maxR = Math.hypot(w, h) * 0.64;
         particles = [];
         for (let i = 0; i < count; i++) {
           const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
@@ -97,10 +184,10 @@
           particles.push({
             angle,
             r0,
-            size: 1.1 + Math.random() * 2.5,
+            size: 1.1 + Math.random() * 2.4,
             speed: 0.8 + Math.random() * 1.25,
             color,
-            streak: 8 + Math.random() * 24,
+            streak: 8 + Math.random() * 22,
           });
         }
       }
@@ -117,24 +204,74 @@
         return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
       }
 
-      function draw(t) {
-        ctx.fillStyle = "#050608";
-        ctx.fillRect(0, 0, w, h);
+      function updatePlates(t) {
+        for (let i = 0; i < plates.length; i++) {
+          const item = plates[i];
+          const start = 0.16 + item.delay;
+          const dur = Math.max(0.85, T_COLLAPSE - start);
+          const u = clamp01((t - start) / dur);
+
+          if (u <= 0) {
+            item.el.style.transform = "none";
+            item.el.style.opacity = "1";
+            item.el.style.filter = "none";
+            continue;
+          }
+
+          if (u >= 1) {
+            item.el.style.opacity = "0";
+            item.el.style.transform = `translate3d(${item.dx.toFixed(1)}px, ${item.dy.toFixed(1)}px, 0) scale(0.01) rotate(${item.spin}deg)`;
+            continue;
+          }
+
+          const pull = easeInCubic(u);
+          // Orbital curve offset perpendicular to radial pull so elements spiral into the event horizon
+          const swirl = Math.sin(u * Math.PI) * (1 - pull) * 58 * (i % 2 === 0 ? 1 : -1);
+          const tx = item.dx * pull + swirl;
+          const ty = item.dy * pull - Math.abs(swirl) * 0.25;
+
+          // Tidal spaghettification stretch before vanishing into the event horizon
+          const baseScale = Math.max(0.02, 1 - pull * 0.98);
+          const stretchX = baseScale * (1 + Math.sin(u * Math.PI) * 0.45);
+          const stretchY = baseScale * Math.max(0.28, 1 - Math.sin(u * Math.PI) * 0.35);
+          const rot = pull * item.spin;
+          const blur = pull * 6.5;
+          const op = 1 - Math.pow(u, 2.5);
+
+          item.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${stretchX.toFixed(4)}, ${stretchY.toFixed(4)})`;
+          item.el.style.opacity = op.toFixed(3);
+          item.el.style.filter = blur > 0.35 ? `blur(${blur.toFixed(1)}px) brightness(${(1 + pull * 0.45).toFixed(2)})` : "none";
+        }
+      }
+
+      function drawBlackHole(t) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Darken background smoothly into pure void as plates collapse
+        const voidU = clamp01((t - 0.15) / (T_COLLAPSE - 0.15));
+        if (voidU > 0) {
+          ctx.fillStyle = `rgba(5, 6, 8, ${(0.88 * easeInCubic(voidU)).toFixed(3)})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        if (t >= T_COLLAPSE) {
+          ctx.fillStyle = "#050608";
+          ctx.fillRect(0, 0, w, h);
+        }
 
         const growU = clamp01(t / T_IGNITE);
-        const pullU = clamp01((t - 0.15) / (T_COLLAPSE - 0.15));
+        const pullU = clamp01((t - 0.16) / (T_COLLAPSE - 0.16));
         const pinchU = clamp01((t - T_COLLAPSE) / (T_DONE - T_COLLAPSE));
 
-        const baseR = Math.min(w, h) * 0.165;
+        const baseR = Math.min(w, h) * 0.16;
         let horizonR = 0;
         let alpha = 0;
 
         if (t < T_COLLAPSE) {
           const g = easeOutExpo(growU);
-          horizonR = baseR * g * (1 - 0.24 * easeInCubic(pullU));
+          horizonR = baseR * g * (1 - 0.22 * easeInCubic(pullU));
           alpha = g;
         } else {
-          horizonR = baseR * 0.76 * (1 - easeInCubic(pinchU));
+          horizonR = baseR * 0.78 * (1 - easeInCubic(pinchU));
           alpha = 1 - pinchU;
         }
 
@@ -143,10 +280,10 @@
         ctx.save();
         ctx.translate(cx, cy);
 
-        // 1. Gravitational lensing ambient plasma bloom
-        const outerR = Math.max(16, horizonR * 4.8);
+        // 1. Gravitational lensing plasma bloom
+        const outerR = Math.max(16, horizonR * 4.6);
         const halo = ctx.createRadialGradient(0, 0, horizonR * 0.8, 0, 0, outerR);
-        halo.addColorStop(0, "rgba(5, 6, 8, 0.98)");
+        halo.addColorStop(0, "rgba(5, 6, 8, 0.96)");
         halo.addColorStop(0.22, `rgba(255, 140, 12, ${0.46 * alpha})`);
         halo.addColorStop(0.46, `rgba(218, 68, 18, ${0.18 * alpha})`);
         halo.addColorStop(1, "rgba(5, 6, 8, 0)");
@@ -155,7 +292,7 @@
         ctx.arc(0, 0, outerR, 0, Math.PI * 2);
         ctx.fill();
 
-        // 2. Relativistic Nixie accretion disk (back half + gravitational arches)
+        // 2. Relativistic Nixie accretion disk
         if (horizonR > 3) {
           ctx.save();
           ctx.rotate(-0.16 + pullU * 0.75);
@@ -178,7 +315,7 @@
           }
           ctx.restore();
 
-          // Gravitationally lensed upper & lower photon arches
+          // Gravitationally lensed photon arches
           ctx.beginPath();
           ctx.arc(0, 0, horizonR * 1.11, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(255, 214, 126, ${0.82 * alpha})`;
@@ -198,7 +335,7 @@
           ctx.stroke();
         }
 
-        // 3. Inward-spiraling spaghettified plasma streaks (v ~ 1/r)
+        // 3. Inward-spiraling spaghettified plasma embers
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           const pullFactor = Math.max(0.015, 1 - easeInCubic(pullU) * 0.97);
@@ -222,7 +359,7 @@
         }
         ctx.globalAlpha = 1;
 
-        // 4. Pitch-black Event Horizon shadow & incandescent Einstein rim
+        // 4. Pitch-black Event Horizon & Einstein rim
         if (horizonR > 2) {
           ctx.beginPath();
           ctx.arc(0, 0, horizonR, 0, Math.PI * 2);
@@ -236,7 +373,7 @@
           ctx.stroke();
         }
 
-        // 5. Singularity pinch flash & expanding plasma shockwave before return
+        // 5. Singularity collapse pinch flash & shockwave before direct redirect
         if (t >= T_COLLAPSE) {
           const flash = Math.sin(pinchU * Math.PI);
           const fGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 110 * flash + 8);
@@ -265,12 +402,13 @@
         lastTs = ts;
         elapsed += dt;
 
-        if (previewMode && elapsed > T_DONE + 0.3) {
+        if (previewMode && elapsed > T_DONE + 0.25) {
           elapsed = 0;
           seedParticles();
         }
 
-        draw(elapsed);
+        updatePlates(elapsed);
+        drawBlackHole(elapsed);
 
         if (!previewMode && elapsed >= T_DONE && !redirected) {
           redirected = true;
@@ -287,10 +425,17 @@
         }
       });
 
-      window.addEventListener("resize", resize);
-      resize();
-      seedParticles();
-      requestAnimationFrame(tick);
+      window.addEventListener("resize", function () {
+        measureLayout();
+        seedParticles();
+      });
+
+      // Wait one animation frame after image layout so bounding rects are exact
+      window.addEventListener("load", function () {
+        measureLayout();
+        seedParticles();
+        requestAnimationFrame(tick);
+      });
     })();
   </script>
 </body>
