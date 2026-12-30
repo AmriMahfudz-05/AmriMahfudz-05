@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-left.svg" alt="Amri Mahfudz: Rust terminal tools and numerical simulations, with flickering Vault Boy Nixie lamp" width="49%" height="268" /><a href="https://amrimahfudz-05.github.io/AmriMahfudz-05/"><img src="assets/banner-trex.svg" alt="Animated plasma-orange cyberpunk T-Rex inside Nixie glass tube. Click to trigger the black hole portal." width="50%" height="268" /></a>
+  <img src="assets/banner-left.svg" alt="Amri Mahfudz: Rust terminal tools and numerical simulations, with flickering Vault Boy Nixie lamp" width="49%" height="268" /><a href="https://amrimahfudz-05.github.io/AmriMahfudz-05/?v=3"><img src="assets/banner-trex.svg" alt="Animated plasma-orange cyberpunk T-Rex inside Nixie glass tube. Click to trigger the black hole portal." width="50%" height="268" /></a>
 </p>
 
 <p align="center">

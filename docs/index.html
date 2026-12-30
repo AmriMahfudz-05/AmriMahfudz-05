@@ -70,9 +70,13 @@
       transform-origin: center center;
     }
 
-    .banner-left { width: 49%; }
-    .banner-trex { width: 50%; }
+    .banner-left { width: 49%; aspect-ratio: 441 / 268; }
+    .banner-trex { width: 50%; aspect-ratio: 450 / 268; }
     .plate-full { width: 100%; }
+    .plate-intro { aspect-ratio: 900 / 72; }
+    .plate-section { aspect-ratio: 900 / 36; }
+    .plate-repo { aspect-ratio: 900 / 86; }
+    .plate-activity { aspect-ratio: 900 / 214; }
 
     @media (max-width: 600px) {
       .profile-stage {
@@ -90,14 +94,14 @@
         <img class="plate banner-left" data-pull="0.06" src="assets/banner-left.svg" alt="" width="441" height="268" fetchpriority="high" />
         <img class="plate banner-trex" data-pull="0.00" src="assets/banner-trex.svg" alt="" width="450" height="268" fetchpriority="high" />
       </div>
-      <img class="plate plate-full" data-pull="0.11" src="assets/intro.svg" alt="" width="900" height="72" />
-      <img class="plate plate-full" data-pull="0.15" src="assets/section-index.svg" alt="" width="900" height="36" />
-      <img class="plate plate-full" data-pull="0.19" src="assets/repo-flypoke.svg" alt="" width="900" height="86" />
-      <img class="plate plate-full" data-pull="0.24" src="assets/repo-nelder-mead.svg" alt="" width="900" height="86" />
-      <img class="plate plate-full" data-pull="0.29" src="assets/repo-solargo.svg" alt="" width="900" height="86" />
-      <img class="plate plate-full" data-pull="0.34" src="assets/repo-ocr.svg" alt="" width="900" height="86" />
-      <img class="plate plate-full" data-pull="0.38" src="assets/section-activity.svg" alt="" width="900" height="36" />
-      <img class="plate plate-full" data-pull="0.42" src="assets/activity.svg" alt="" width="900" height="214" />
+      <img class="plate plate-full plate-intro" data-pull="0.11" src="assets/intro.svg" alt="" width="900" height="72" />
+      <img class="plate plate-full plate-section" data-pull="0.15" src="assets/section-index.svg" alt="" width="900" height="36" />
+      <img class="plate plate-full plate-repo" data-pull="0.19" src="assets/repo-flypoke.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full plate-repo" data-pull="0.24" src="assets/repo-nelder-mead.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full plate-repo" data-pull="0.29" src="assets/repo-solargo.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full plate-repo" data-pull="0.34" src="assets/repo-ocr.svg" alt="" width="900" height="86" />
+      <img class="plate plate-full plate-section" data-pull="0.38" src="assets/section-activity.svg" alt="" width="900" height="36" />
+      <img class="plate plate-full plate-activity" data-pull="0.42" src="assets/activity.svg" alt="" width="900" height="214" />
     </div>
 
     <canvas id="singularity" role="img" aria-label="Profile elements spiraling into a Nixie black hole before returning to github.com/AmriMahfudz-05"></canvas>
@@ -119,9 +123,9 @@
       const ctx = canvas.getContext("2d");
       const plateNodes = Array.from(document.querySelectorAll(".plate"));
 
-      const T_IGNITE = 0.55;
-      const T_COLLAPSE = 2.35;
-      const T_DONE = 2.95;
+      const T_IGNITE = 0.72;
+      const T_COLLAPSE = 2.75;
+      const T_DONE = 3.35;
 
       let w = window.innerWidth;
       let h = window.innerHeight;
@@ -132,13 +136,15 @@
       let elapsed = 0;
       let lastTs = 0;
       let redirected = false;
+      let rafId = 0;
 
       function measureLayout() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        const cRect = canvas.getBoundingClientRect();
+        w = cRect.width || window.innerWidth;
+        h = cRect.height || window.innerHeight;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         // Reset transforms cleanly before measuring rest positions
@@ -207,8 +213,8 @@
       function updatePlates(t) {
         for (let i = 0; i < plates.length; i++) {
           const item = plates[i];
-          const start = 0.16 + item.delay;
-          const dur = Math.max(0.85, T_COLLAPSE - start);
+          const start = 0.36 + item.delay;
+          const dur = Math.max(0.95, T_COLLAPSE - start);
           const u = clamp01((t - start) / dur);
 
           if (u <= 0) {
@@ -416,7 +422,17 @@
           return;
         }
 
-        requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startRun() {
+        cancelAnimationFrame(rafId);
+        elapsed = 0;
+        lastTs = 0;
+        redirected = false;
+        measureLayout();
+        seedParticles();
+        rafId = requestAnimationFrame(tick);
       }
 
       window.addEventListener("keydown", function (e) {
@@ -430,12 +446,16 @@
         seedParticles();
       });
 
-      // Wait one animation frame after image layout so bounding rects are exact
-      window.addEventListener("load", function () {
-        measureLayout();
-        seedParticles();
-        requestAnimationFrame(tick);
+      // Handle both fresh loads and browser back-forward cache restores
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) startRun();
       });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startRun, { once: true });
+      } else {
+        startRun();
+      }
     })();
   </script>
 </body>
